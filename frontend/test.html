@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h2>Test de API</h2>
+    <button onclick="testRegister()">Test Registro</button>
+    <button onclick="testLogin()">Test Login</button>
+    <div id="result"></div>
+    
+    <script>
+        const API_URL = 'http://localhost:5000/api';
+        
+        async function testRegister() {
+            const data = {
+                name: "Test API",
+                email: "api@test.com",
+                password: "api123456",
+                phone: "099000000",
+                neighborhood: "La Taona",
+                address: "Test API",
+                unitNumber: "Test"
+            };
+            
+            try {
+                const res = await fetch(API_URL + '/auth/register', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await res.json();
+                document.getElementById('result').innerHTML = 
+                    `<pre>${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `Error: ${error.message}`;
+            }
+        }
+        
+        async function testLogin() {
+            const data = {
+                email: "api@test.com",
+                password: "api123456"
+            };
+            
+            try {
+                const res = await fetch(API_URL + '/auth/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await res.json();
+                document.getElementById('result').innerHTML = 
+                    `<pre>${JSON.stringify(result, null, 2)}</pre>`;
+            } catch (error) {
+                document.getElementById('result').innerHTML = 
+                    `Error: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Reservas - Buscas, Encontrás</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #7209b7;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0 50px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .reservas-container {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin: 0;
+        }
+        
+        .booking-card {
+            border: none;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 25px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .booking-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .booking-card.pending {
+            border-left: 4px solid var(--warning-color);
+        }
+        
+        .booking-card.confirmed {
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .booking-card.completed {
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .booking-card.cancelled {
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .booking-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .booking-title {
+            font-size: 1.3rem;
+            margin: 0;
+            color: var(--dark-color);
+        }
+        
+        .booking-status {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+        
+        .status-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .booking-body {
+            padding: 25px;
+        }
+        
+        .booking-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .info-icon {
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .info-content h5 {
+            margin: 0 0 5px 0;
+            color: var(--dark-color);
+            font-size: 0.9rem;
+        }
+        
+        .info-content p {
+            margin: 0;
+            color: var(--gray-color);
+            font-size: 1rem;
+        }
+        
+        .booking-notes {
+            background: #f8f9fa;
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-top: 20px;
+        }
+        
+        .booking-notes h6 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .booking-actions {
+            display: flex;
+            gap: 15px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .loading-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--light-gray);
+            margin-bottom: 20px;
+        }
+        
+        .empty-state h3 {
+            color: var(--gray-color);
+            margin-bottom: 10px;
+        }
+        
+        .empty-state p {
+            color: var(--gray-color);
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 30px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .info-card h4 {
+            color: #1565c0;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .info-list li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            color: #2c3e50;
+        }
+        
+        .info-list li:before {
+            content: "•";
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            max-width: 400px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .badge-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-payment-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .badge-payment-paid {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .badge-payment-refunded {
+            background: #cce5ff;
+            color: #004085;
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 60px 0 30px;
+            }
+            
+            .reservas-container {
+                padding: 20px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .booking-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-actions {
+                flex-direction: column;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home me-2"></i>
+                Buscas<span class="text-primary">,Encontrás</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#services">
+                            <i class="fas fa-concierge-bell me-1"></i> Servicios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#providers">
+                            <i class="fas fa-user-tie me-1"></i> Proveedores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reservas.html">
+                            <i class="fas fa-calendar-plus me-1"></i> Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="mis-reservas.html">
+                            <i class="fas fa-calendar-check me-1"></i> Mis Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="provider-registration.html">
+                            <i class="fas fa-briefcase me-1"></i> Soy Proveedor
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- User Actions -->
+                <div class="d-flex align-items-center">
+                    <!-- Logged Out Actions -->
+                    <div id="loggedOutActions">
+                        <button class="btn btn-outline-light me-2" onclick="redirectToLogin()">
+                            <i class="fas fa-sign-in-alt me-1"></i> Iniciar Sesión
+                        </button>
+                        <button class="btn btn-primary" onclick="redirectToRegister()">
+                            <i class="fas fa-user-plus me-1"></i> Registrarse
+                        </button>
+                    </div>
+                    
+                    <!-- Logged In Actions -->
+                    <div id="loggedInActions" class="d-none">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" 
+                                    data-bs-toggle="dropdown">
+                                <div class="user-avatar me-2" id="userAvatar"></div>
+                                <span id="userNameDisplay">Cuenta</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="reservas.html">
+                                    <i class="fas fa-calendar-plus me-2"></i> Nueva Reserva
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center page-header-content">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-calendar-check me-3"></i> Mis Reservas
+                    </h1>
+                    <p class="lead mb-4">Administra y revisa todas tus reservas de servicios</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <span class="badge bg-light text-primary fs-6 px-4 py-2">
+                            <i class="fas fa-clock me-1"></i> Pendientes
+                        </span>
+                        <span class="badge bg-light text-success fs-6 px-4 py-2">
+                            <i class="fas fa-check me-1"></i> Confirmadas
+                        </span>
+                        <span class="badge bg-light text-warning fs-6 px-4 py-2">
+                            <i class="fas fa-check-double me-1"></i> Completadas
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Reservas Section -->
+        <div class="reservas-container">
+            <div class="section-header">
+                <h2 class="section-title">Tus Reservas Activas</h2>
+                <a href="reservas.html" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i> Nueva Reserva
+                </a>
+            </div>
+            
+            <!-- Bookings Container -->
+            <div id="bookingsContainer">
+                <div class="loading-container">
+                    <div class="loading-spinner"></div>
+                    <h4 class="text-muted mt-3">Cargando tus reservas...</h4>
+                    <p class="text-muted">Por favor espera un momento</p>
+                </div>
+            </div>
+            
+            <!-- Información Importante -->
+            <div class="info-card mt-5">
+                <h4><i class="fas fa-info-circle"></i> Información Importante</h4>
+                <ul class="info-list">
+                    <li>Las reservas en estado "Pendiente" están esperando confirmación del proveedor</li>
+                    <li>Una vez confirmada, podrás contactar directamente al proveedor</li>
+                    <li>Puedes cancelar reservas pendientes sin costo hasta 24 horas antes</li>
+                    <li>El pago se coordina directamente con el proveedor al finalizar el servicio</li>
+                    <li>Recibirás recordatorio por email 24 horas antes de tu reserva</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-home me-2"></i>
+                        Buscas<span class="text-primary">,Encontrás</span>
+                    </h4>
+                    <p class="mb-4 opacity-75">Servicios premium exclusivos para residentes de barrios privados.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Servicios</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="index.html#services">Jardinería</a></li>
+                        <li class="mb-2"><a href="index.html#services">Limpieza</a></li>
+                        <li class="mb-2"><a href="index.html#services">Chef a domicilio</a></li>
+                        <li class="mb-2"><a href="index.html#services">Lavado de autos</a></li>
+                        <li class="mb-2"><a href="index.html#services">Carpintería</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Para Proveedores</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="provider-registration.html">Registrarse</a></li>
+                        <li class="mb-2"><a href="index.html#how-it-works">Cómo funciona</a></li>
+                        <li class="mb-2"><a href="#">Tarifas</a></li>
+                        <li class="mb-2"><a href="#">Centro de ayuda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-4">Contacto</h5>
+                    <ul class="list-unstyled opacity-75">
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            info@buscasencontras.com
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone me-2"></i>
+                            +598 99 123 456
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            La Tahona, Montevideo
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-5 opacity-25">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 opacity-75">&copy; 2024 Marketplace Barrios Privados. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-decoration-none opacity-75 me-3">Términos y condiciones</a>
+                    <a href="#" class="text-decoration-none opacity-75 me-3">Política de privacidad</a>
+                    <a href="#" class="text-decoration-none opacity-75">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="alert alert-dismissible fade show mb-0" role="alert">
+            <i class="notification-icon me-2"></i>
+            <span class="notification-message"></span>
+            <button type="button" class="btn-close" onclick="hideNotification()"></button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ============================================
+        // CONFIGURACIÓN
+        // ============================================
+        const API_URL = 'http://localhost:5000/api';
+        let currentUser = null;
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Página Mis Reservas iniciada');
+            
+            // Verificar autenticación
+            if (!checkAuth()) {
+                return;
+            }
+            
+            // Cargar reservas del usuario
+            loadMyBookings();
+            
+            console.log('✅ Página Mis Reservas lista');
+        });
+
+        // ============================================
+        // AUTENTICACIÓN
+        // ============================================
+        function checkAuth() {
+            const token = localStorage.getItem('marketplace_token');
+            const userStr = localStorage.getItem('marketplace_user');
+            
+            if (token && userStr) {
+                try {
+                    currentUser = JSON.parse(userStr);
+                    updateUIForLoggedInUser();
+                    return true;
+                } catch (e) {
+                    console.error('Error parseando usuario:', e);
+                    logout();
+                }
+            } else {
+                updateUIForLoggedOutUser();
+                showNotification('warning', 'Debes iniciar sesión para ver tus reservas');
+                
+                // Redirigir después de 2 segundos
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 2000);
+                
+                return false;
+            }
+        }
+
+        function updateUIForLoggedInUser() {
+            document.getElementById('loggedOutActions').classList.add('d-none');
+            document.getElementById('loggedInActions').classList.remove('d-none');
+            
+            // Actualizar avatar y nombre
+            const userName = currentUser.name.split(' ')[0];
+            const displayName = userName.length > 12 ? `${userName.substring(0, 10)}...` : userName;
+            document.getElementById('userNameDisplay').textContent = displayName;
+            
+            // Generar avatar con iniciales
+            const initials = currentUser.name
+                .split(' ')
+                .map(name => name[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+            document.getElementById('userAvatar').textContent = initials;
+        }
+
+        function updateUIForLoggedOutUser() {
+            document.getElementById('loggedOutActions').classList.remove('d-none');
+            document.getElementById('loggedInActions').classList.add('d-none');
+        }
+
+        function redirectToLogin() {
+            showNotification('info', 'Redirigiendo a la página de inicio...');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+
+        function redirectToRegister() {
+            showNotification('info', 'Redirigiendo a la página de inicio...');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        }
+
+        function logout() {
+            localStorage.removeItem('marketplace_token');
+            localStorage.removeItem('marketplace_user');
+            currentUser = null;
+            
+            showNotification('info', 'Sesión cerrada exitosamente');
+            
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+
+        // ============================================
+        // FUNCIONES DE RESERVAS
+        // ============================================
+        async function loadMyBookings() {
+            try {
+                const token = localStorage.getItem('marketplace_token');
+                
+                if (!token) {
+                    showNotification('error', 'No hay token de autenticación');
+                    return;
+                }
+                
+                const response = await fetch(`${API_URL}/bookings/my-bookings`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayBookings(data.bookings || []);
+                } else {
+                    showNotification('error', data.error || 'Error al cargar reservas');
+                    displayEmptyState();
+                }
+                
+            } catch (error) {
+                console.error('Error cargando reservas:', error);
+                
+                // Mostrar datos de demo en caso de error
+                showNotification('warning', 'Usando datos de demostración');
+                loadDemoBookings();
+            }
+        }
+
+        function displayBookings(bookings) {
+            const container = document.getElementById('bookingsContainer');
+            
+            if (!bookings || bookings.length === 0) {
+                displayEmptyState();
+                return;
+            }
+            
+            // Ordenar por fecha (más reciente primero)
+            bookings.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            const bookingsHtml = bookings.map(booking => `
+                <div class="card booking-card ${booking.status} mb-4 fade-in">
+                    <div class="booking-card-header">
+                        <h3 class="booking-title">
+                            ${booking.service?.name || 'Servicio'}
+                            <small class="text-muted ms-2">#${booking._id?.substring(0, 8) || 'N/A'}</small>
+                        </h3>
+                        <span class="booking-status ${getStatusClass(booking.status)}">
+                            ${getStatusText(booking.status)}
+                        </span>
+                    </div>
+                    
+                    <div class="booking-body">
+                        <div class="booking-info-grid">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h5>Proveedor</h5>
+                                    <p>${booking.provider?.businessName || 'No especificado'}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-day"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h5>Fecha y Hora</h5>
+                                    <p>${formatDate(booking.date)} a las ${booking.time}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h5>Duración</h5>
+                                    <p>${booking.duration} hora${booking.duration > 1 ? 's' : ''}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h5>Total</h5>
+                                    <p class="fw-bold">$${booking.totalPrice || '0'}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h5>Dirección</h5>
+                                    <p>${booking.address || 'No especificada'}</p>
+                                </div>
+                            </div>
+                            
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="info-content">
+                                    <h5>Estado de Pago</h5>
+                                    <span class="badge-status ${getPaymentStatusClass(booking.paymentStatus)}">
+                                        ${getPaymentStatusText(booking.paymentStatus)}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${booking.notes ? `
+                            <div class="booking-notes">
+                                <h6><i class="fas fa-sticky-note me-2"></i> Notas Adicionales</h6>
+                                <p class="mb-0">${booking.notes}</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="booking-actions">
+                        ${(booking.status === 'pending' || booking.status === 'confirmed') ? `
+                            <button class="btn btn-danger" onclick="cancelBooking('${booking._id}')">
+                                <i class="fas fa-times me-1"></i> Cancelar Reserva
+                            </button>
+                        ` : ''}
+                        
+                        ${booking.status === 'confirmed' && booking.provider?.phone ? `
+                            <button class="btn btn-success" onclick="contactProvider('${booking.provider.phone}')">
+                                <i class="fas fa-phone me-1"></i> Contactar Proveedor
+                            </button>
+                        ` : ''}
+                        
+                        <button class="btn btn-outline-primary ms-auto" onclick="viewBookingDetails('${booking._id}')">
+                            <i class="fas fa-eye me-1"></i> Ver Detalles
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = bookingsHtml;
+        }
+
+        function displayEmptyState() {
+            const container = document.getElementById('bookingsContainer');
+            
+            container.innerHTML = `
+                <div class="empty-state fade-in">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3 class="mt-4">No tienes reservas aún</h3>
+                    <p>¡Empieza a reservar servicios en tu barrio y verás tus reservas aquí!</p>
+                    <a href="reservas.html" class="btn btn-primary btn-lg mt-3">
+                        <i class="fas fa-plus me-2"></i> Crear Mi Primera Reserva
+                    </a>
+                </div>
+            `;
+        }
+
+        function loadDemoBookings() {
+            const demoBookings = [
+                {
+                    _id: 'demo_1',
+                    service: {
+                        name: 'Jardinería Premium',
+                        price: 3500
+                    },
+                    provider: {
+                        businessName: 'Jardinería Elegante',
+                        phone: '099123456',
+                        email: 'jardineria@demo.com'
+                    },
+                    date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+                    time: '14:00',
+                    duration: 3,
+                    totalPrice: 10500,
+                    address: currentUser?.address || 'Calle Principal 123',
+                    notes: 'Por favor traer herramientas de poda especializadas',
+                    status: 'confirmed',
+                    paymentStatus: 'pending',
+                    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+                },
+                {
+                    _id: 'demo_2',
+                    service: {
+                        name: 'Limpieza Profunda Residencial',
+                        price: 2800
+                    },
+                    provider: {
+                        businessName: 'Clean Home Pro',
+                        phone: '099234567',
+                        email: 'cleanhome@demo.com'
+                    },
+                    date: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+                    time: '10:00',
+                    duration: 4,
+                    totalPrice: 11200,
+                    address: currentUser?.address || 'Calle Principal 123',
+                    notes: 'Enfocarse en la cocina y baños principales',
+                    status: 'pending',
+                    paymentStatus: 'pending',
+                    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
+                }
+            ];
+            
+            displayBookings(demoBookings);
+        }
+
+        // ============================================
+        // ACCIONES DE RESERVAS
+        // ============================================
+// Reemplazar la función cancelBooking actual
+async function cancelBooking(bookingId) {
+    if (!confirm('¿Estás seguro de que deseas cancelar esta reserva?\n\n⚠️  Solo puedes cancelar con 24 horas de anticipación.\n✅ Recibirás un email de confirmación.')) {
+        return;
+    }
+    
+    // Mostrar modal de confirmación con razón de cancelación
+    const cancelReason = await showCancelReasonModal();
+    if (!cancelReason) return;
+    
+    showNotification('info', 'Cancelando reserva...');
+    
+    try {
+        const token = localStorage.getItem('marketplace_token');
+        
+        const response = await fetch(`${API_URL}/bookings/${bookingId}/cancel`, {
+            method: 'PUT',
+            headers: {
+                'Authorization': `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ reason: cancelReason })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            showNotification('success', '✅ Reserva cancelada exitosamente');
+            
+            // Actualizar la fila de la tabla
+            updateBookingRow(bookingId, 'cancelled');
+            
+            // Mostrar detalles de la cancelación
+            showCancelDetails(data.booking);
+        } else {
+            showNotification('error', `❌ ${data.error || 'Error al cancelar reserva'}`);
+        }
+        
+    } catch (error) {
+        console.error('Error cancelando reserva:', error);
+        showNotification('error', 'Error de conexión. Intenta nuevamente.');
+    }
+}
+
+// Nueva función para mostrar modal de razón de cancelación
+function showCancelReasonModal() {
+    return new Promise((resolve) => {
+        const modalContent = `
+            <div class="modal fade" id="cancelReasonModal" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Motivo de cancelación</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                Solo puedes cancelar con 24 horas de anticipación
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Selecciona el motivo:</label>
+                                <select class="form-select" id="cancelReasonSelect">
+                                    <option value="">-- Selecciona un motivo --</option>
+                                    <option value="change_plans">Cambio de planes</option>
+                                    <option value="found_alternative">Encontré otro proveedor</option>
+                                    <option value="schedule_conflict">Conflicto de horario</option>
+                                    <option value="service_not_needed">Ya no necesito el servicio</option>
+                                    <option value="other">Otro motivo</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3" id="otherReasonContainer" style="display: none;">
+                                <label class="form-label">Especifica el motivo:</label>
+                                <textarea class="form-control" id="otherReasonText" rows="3" 
+                                          placeholder="Describe brevemente el motivo de la cancelación..."></textarea>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <small>
+                                    <i class="fas fa-info-circle me-1"></i>
+                                    Recibirás un email de confirmación y el proveedor será notificado
+                                </small>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                            <button type="button" class="btn btn-danger" id="confirmCancelBtn">Confirmar Cancelación</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Crear modal dinámico
+        const modal = document.createElement('div');
+        modal.innerHTML = modalContent;
+        document.body.appendChild(modal);
+        
+        const modalInstance = new bootstrap.Modal(modal.querySelector('.modal'));
+        modalInstance.show();
+        
+        // Configurar eventos
+        document.getElementById('cancelReasonSelect').addEventListener('change', function() {
+            const otherContainer = document.getElementById('otherReasonContainer');
+            otherContainer.style.display = this.value === 'other' ? 'block' : 'none';
+        });
+        
+        document.getElementById('confirmCancelBtn').addEventListener('click', function() {
+            const reasonSelect = document.getElementById('cancelReasonSelect');
+            const reasonText = document.getElementById('otherReasonText');
+            
+            if (!reasonSelect.value) {
+                alert('Por favor selecciona un motivo de cancelación');
+                return;
+            }
+            
+            let finalReason = reasonSelect.value;
+            if (reasonSelect.value === 'other' && reasonText.value.trim()) {
+                finalReason = reasonText.value;
+            }
+            
+            modalInstance.hide();
+            setTimeout(() => {
+                document.body.removeChild(modal);
+                resolve(finalReason);
+            }, 300);
+        });
+        
+        // Si se cierra el modal sin confirmar
+        modal.addEventListener('hidden.bs.modal', function() {
+            setTimeout(() => {
+                document.body.removeChild(modal);
+                resolve(null);
+            }, 300);
+        });
+    });
+}
+
+// Función para actualizar la fila de la tabla
+function updateBookingRow(bookingId, newStatus) {
+    const row = document.querySelector(`tr[data-booking-id="${bookingId}"]`);
+    if (!row) {
+        // Recargar toda la tabla
+        loadMyBookings();
+        return;
+    }
+    
+    // Actualizar el badge de estado
+    const statusCell = row.querySelector('.status-badge');
+    if (statusCell) {
+        statusCell.className = `status-badge status-${newStatus}`;
+        statusCell.innerHTML = `
+            <i class="fas fa-circle" style="font-size: 0.6rem;"></i>
+            ${getStatusText(newStatus)}
+        `;
+    }
+    
+    // Actualizar botones de acción
+    const actionCell = row.querySelector('td:last-child');
+    if (actionCell) {
+        actionCell.innerHTML = `
+            <span class="text-muted" style="font-size: 0.9rem;">
+                <i class="fas fa-ban me-1"></i>Cancelada
+            </span>
+        `;
+    }
+}
+
+// Función para mostrar detalles después de cancelar
+function showCancelDetails(booking) {
+    const modalContent = `
+        <div class="modal fade" id="cancelDetailsModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title text-success">
+                            <i class="fas fa-check-circle me-2"></i>Cancelación Exitosa
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-success">
+                            <h6 class="alert-heading">¡Reserva cancelada!</h6>
+                            <p class="mb-0">Se ha procesado tu cancelación correctamente.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-body">
+                                <h6>Detalles de la cancelación:</h6>
+                                <div class="row mt-3">
+                                    <div class="col-6">
+                                        <small class="text-muted">Número de reserva</small>
+                                        <p class="mb-0"><strong>#${booking._id.substring(0, 8)}</strong></p>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-muted">Fecha de cancelación</small>
+                                        <p class="mb-0"><strong>${new Date().toLocaleDateString()}</strong></p>
+                                    </div>
+                                    <div class="col-12 mt-3">
+                                        <small class="text-muted">Servicio</small>
+                                        <p class="mb-0"><strong>${booking.service?.name || 'Servicio'}</strong></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mt-3">
+                            <small>
+                                <i class="fas fa-envelope me-1"></i>
+                                Se ha enviado un email de confirmación a tu correo.
+                            </small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                            <i class="fas fa-check me-1"></i>Entendido
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    // Crear modal dinámico
+    const modal = document.createElement('div');
+    modal.innerHTML = modalContent;
+    document.body.appendChild(modal);
+    
+    const modalInstance = new bootstrap.Modal(modal.querySelector('.modal'));
+    modalInstance.show();
+    
+    // Eliminar modal cuando se cierre
+    modal.addEventListener('hidden.bs.modal', function() {
+        setTimeout(() => {
+            document.body.removeChild(modal);
+        }, 300);
+    });
+}
+
+// Modificar la función displayBookings para incluir data-booking-id
+function displayBookings(bookings) {
+    // ... código existente ...
+    
+    const bookingsHtml = bookings.map(booking => `
+        <tr data-booking-id="${booking._id}">
+            <!-- ... resto del código ... -->
+            <td>
+                ${(booking.status === 'pending' || booking.status === 'confirmed') ? `
+                    <button class="btn btn-danger btn-sm" onclick="cancelBooking('${booking._id}')">
+                        <i class="fas fa-times me-1"></i> Cancelar Reserva
+                    </button>
+                ` : ''}
+                <!-- ... resto de botones ... -->
+            </td>
+        </tr>
+    `).join('');
+    
+    // ... resto del código ...
+}            if (!confirm('¿Estás seguro de que deseas cancelar esta reserva?\n\nEsta acción no se puede deshacer.')) {
+                return;
+            }
+            
+            showNotification('info', 'Cancelando reserva...');
+            
+            try {
+                const token = localStorage.getItem('marketplace_token');
+                
+                const response = await fetch(`${API_URL}/bookings/${bookingId}/cancel`, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showNotification('success', 'Reserva cancelada exitosamente');
+                    setTimeout(() => {
+                        loadMyBookings();
+                    }, 1500);
+                } else {
+                    showNotification('error', data.error || 'Error al cancelar reserva');
+                }
+                
+            } catch (error) {
+                console.error('Error cancelando reserva:', error);
+                showNotification('error', 'Error de conexión. Simulando cancelación...');
+                
+                // Simular cancelación exitosa en modo demo
+                setTimeout(() => {
+                    showNotification('success', 'Reserva cancelada (modo demo)');
+                    setTimeout(() => {
+                        loadMyBookings();
+                    }, 1000);
+                }, 1000);
+            }
+        
+
+        function contactProvider(phoneNumber) {
+            if (!phoneNumber) {
+                showNotification('warning', 'El proveedor no tiene teléfono registrado');
+                return;
+            }
+            
+            // Limpiar número de teléfono
+            const cleanPhone = phoneNumber.replace(/\D/g, '');
+            
+            // Crear enlace de WhatsApp
+            const message = encodeURIComponent(`Hola, tengo una reserva contigo a través de Buscas,Encontrás. ¿Podemos coordinar los detalles?`);
+            const whatsappUrl = `https://wa.me/${cleanPhone}?text=${message}`;
+            
+            // Abrir WhatsApp en nueva pestaña
+            window.open(whatsappUrl, '_blank');
+            
+            showNotification('info', 'Abriendo WhatsApp...');
+        }
+
+        function viewBookingDetails(bookingId) {
+            showNotification('info', `Mostrando detalles de reserva #${bookingId.substring(0, 8)}...`);
+            
+            // En una implementación real, aquí abrirías un modal o navegarías a una página de detalles
+            // Por ahora, simularemos mostrando un alert
+            alert(`Detalles de la reserva #${bookingId.substring(0, 8)}\n\nPróximamente: Página de detalles con toda la información.`);
+        }
+
+        // ============================================
+        // FUNCIONES DE UTILIDAD
+        // ============================================
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'Pendiente',
+                'confirmed': 'Confirmada',
+                'completed': 'Completada',
+                'cancelled': 'Cancelada',
+                'rejected': 'Rechazada',
+                'in_progress': 'En Progreso'
+            };
+            return statusMap[status] || status;
+        }
+
+        function getStatusClass(status) {
+            const classMap = {
+                'pending': 'status-pending',
+                'confirmed': 'status-confirmed',
+                'completed': 'status-completed',
+                'cancelled': 'status-cancelled',
+                'rejected': 'status-pending', // Usar mismo que pendiente
+                'in_progress': 'status-confirmed' // Usar mismo que confirmada
+            };
+            return classMap[status] || 'status-pending';
+        }
+
+        function getPaymentStatusText(paymentStatus) {
+            const paymentMap = {
+                'pending': 'Pendiente',
+                'paid': 'Pagado',
+                'refunded': 'Reembolsado',
+                'failed': 'Fallido'
+            };
+            return paymentMap[paymentStatus] || 'Pendiente';
+        }
+
+        function getPaymentStatusClass(paymentStatus) {
+            const classMap = {
+                'pending': 'badge-payment-pending',
+                'paid': 'badge-payment-paid',
+                'refunded': 'badge-payment-refunded',
+                'failed': 'badge-payment-pending' // Usar mismo que pendiente
+            };
+            return classMap[paymentStatus] || 'badge-payment-pending';
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'Fecha no disponible';
+            
+            const date = new Date(dateString);
+            if (isNaN(date.getTime())) return 'Fecha inválida';
+            
+            return date.toLocaleDateString('es-UY', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function showNotification(type, message) {
+            const notification = document.getElementById('notification');
+            const alert = notification.querySelector('.alert');
+            const icon = notification.querySelector('.notification-icon');
+            const messageSpan = notification.querySelector('.notification-message');
+            
+            // Configurar tipo
+            alert.className = `alert alert-${type} alert-dismissible fade show mb-0`;
+            icon.className = `notification-icon fas ${
+                type === 'success' ? 'fa-check-circle' :
+                type === 'error' ? 'fa-exclamation-circle' :
+                type === 'warning' ? 'fa-exclamation-triangle' :
+                'fa-info-circle'
+            }`;
+            messageSpan.textContent = message;
+            
+            // Mostrar
+            notification.classList.add('show');
+            
+            // Ocultar automáticamente después de 5 segundos
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('show');
+        }
+
+        // ============================================
+        // REFRESH AUTOMÁTICO
+        // ============================================
+        // Actualizar reservas cada 30 segundos si la página está visible
+        let refreshInterval;
+        
+        function setupAutoRefresh() {
+            refreshInterval = setInterval(() => {
+                if (!document.hidden && currentUser) {
+                    loadMyBookings();
+                }
+            }, 30000); // 30 segundos
+        }
+        
+        function cleanupAutoRefresh() {
+            if (refreshInterval) {
+                clearInterval(refreshInterval);
+            }
+        }
+        
+        // Configurar auto-refresh
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) {
+                cleanupAutoRefresh();
+            } else if (currentUser) {
+                setupAutoRefresh();
+            }
+        });
+        
+        // Iniciar auto-refresh si el usuario está logueado
+        if (currentUser) {
+            setupAutoRefresh();
+        }
+        
+        // Limpiar intervalo al salir de la página
+        window.addEventListener('beforeunload', cleanupAutoRefresh);
+    </script>
+</body>
+</html>

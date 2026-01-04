@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Proveedor | Marketplace Buscas?</title>
+    <link rel="stylesheet" href="/frontend/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --header-height: 80px;
+            --card-radius: 16px;
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            min-height: 100vh;
+            color: #2d3748;
+        }
+        
+        /* ===== LAYOUT PRINCIPAL ===== */
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* ===== SIDEBAR ===== */
+        .dashboard-sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, #1a202c 0%, #2d3748 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+        
+        .sidebar-header {
+            padding: 0 2rem 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .provider-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .provider-brand i {
+            font-size: 1.8rem;
+            color: #10b981;
+        }
+        
+        .provider-brand h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(90deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .provider-info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 1.2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .provider-avatar {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .provider-details h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+        
+        .provider-details p {
+            font-size: 0.85rem;
+            color: #a0aec0;
+            margin-bottom: 0.2rem;
+        }
+        
+        .provider-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        
+        /* ===== NAVEGACIÓN ===== */
+        .sidebar-nav {
+            padding: 1.5rem 0;
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.9rem 2rem;
+            color: #a0aec0;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            position: relative;
+            border-left: 3px solid transparent;
+        }
+        
+        .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+        
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.1);
+            color: white;
+            border-left-color: #3b82f6;
+        }
+        
+        .nav-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .nav-badge {
+            background: #3b82f6;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: auto;
+        }
+        
+        /* ===== CONTENIDO PRINCIPAL ===== */
+        .dashboard-main {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--card-radius);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-title h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #1a202c;
+        }
+        
+        .header-title p {
+            color: #718096;
+            font-size: 0.95rem;
+            margin-top: 0.3rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        /* ===== TARJETAS DE ESTADÍSTICAS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--card-color), transparent);
+        }
+        
+        .stat-content {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--card-color), var(--card-color-dark));
+        }
+        
+        .stat-info h3 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1a202c;
+            line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+        
+        .stat-info p {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+        
+        .trend-up { color: #10b981; }
+        .trend-down { color: #ef4444; }
+        
+        /* ===== SECCIONES ===== */
+        .dashboard-section {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.8rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-header h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1a202c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-header h3 i {
+            color: #3b82f6;
+        }
+        
+        .section-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+        
+        /* ===== LISTA DE SERVICIOS ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.2rem;
+        }
+        
+        .service-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+        
+        .service-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.1);
+        }
+        
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .service-category {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .service-price {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #1a202c;
+        }
+        
+        .service-duration {
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+        
+        .service-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.2rem;
+        }
+        
+        /* ===== TABLA DE RESERVAS ===== */
+        .bookings-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        
+        .bookings-table th {
+            background: #f8fafc;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: #4a5568;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .bookings-table td {
+            padding: 1.2rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #4a5568;
+        }
+        
+        .booking-client {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .client-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #8b5cf6, #ec4899);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .status-pending { background: #fef3c7; color: #92400e; }
+        .status-confirmed { background: #d1fae5; color: #065f46; }
+        .status-completed { background: #dbeafe; color: #1e40af; }
+        .status-cancelled { background: #fee2e2; color: #991b1b; }
+        
+        .action-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn:hover {
+            background: #3b82f6;
+            color: white;
+            border-color: #3b82f6;
+        }
+        
+        /* ===== CALENDARIO MINI ===== */
+        .calendar-widget {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            text-align: center;
+        }
+        
+        .calendar-day {
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+        
+        .calendar-day:hover {
+            background: #f1f5f9;
+        }
+        
+        .calendar-day.active {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .calendar-day.has-booking {
+            position: relative;
+        }
+        
+        .calendar-day.has-booking::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 4px;
+            background: #10b981;
+            border-radius: 50%;
+        }
+        
+        /* ===== BOTONES ===== */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-outline {
+            background: white;
+            color: #3b82f6;
+            border: 1.5px solid #3b82f6;
+        }
+        
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+        
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            justify-content: center;
+            border-radius: 10px;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .dashboard-sidebar {
+                width: 80px;
+                padding: 2rem 0;
+            }
+            
+            .dashboard-main {
+                margin-left: 80px;
+            }
+            
+            .sidebar-header,
+            .provider-details,
+            .nav-item span {
+                display: none;
+            }
+            
+            .nav-item {
+                justify-content: center;
+                padding: 1rem;
+            }
+            
+            .provider-brand {
+                justify-content: center;
+            }
+            
+            .provider-brand h1 {
+                display: none;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-main {
+                padding: 1rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .header-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .bookings-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        /* ===== ANIMACIONES ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* ===== LOADING ===== */
+        .loading {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+        }
+        
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* ===== TOOLTIPS ===== */
+        .tooltip {
+            position: relative;
+        }
+        
+        .tooltip:hover::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a202c;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            z-index: 1000;
+        }
+        
+        /* ===== NOTIFICACIONES ===== */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ef4444;
+            color: white;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* ===== EMPTY STATES ===== */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #a0aec0;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        
+        .empty-state h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-header">
+                <div class="provider-brand">
+                    <i class="fas fa-chart-line"></i>
+                    <h1>Proveedor PRO</h1>
+                </div>
+                
+                <div class="provider-info-card">
+                    <div class="provider-avatar" id="providerAvatar">
+                        <!-- JS llenará la inicial -->
+                    </div>
+                    <div class="provider-details">
+                        <h3 id="providerName">Cargando...</h3>
+                        <p id="providerCategory"></p>
+                        <p id="providerNeighborhood"></p>
+                        <div class="provider-status">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="providerStatus">Verificado</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('services')">
+                    <i class="fas fa-tools"></i>
+                    <span>Mis Servicios</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('bookings')">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Reservas</span>
+                    <span class="nav-badge" id="pendingBookingsCount">0</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('analytics')">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('messages')">
+                    <i class="fas fa-comments"></i>
+                    <span>Mensajes</span>
+                    <span class="nav-badge" id="unreadMessagesCount">3</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('reviews')">
+                    <i class="fas fa-star"></i>
+                    <span>Reseñas</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('settings')">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            
+            <div style="padding: 0 2rem; margin-top: 2rem;">
+                <button class="btn btn-primary btn-sm" style="width: 100%;" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Volver al Marketplace
+                </button>
+            </div>
+        </aside>
+        
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="dashboard-main">
+            <!-- HEADER -->
+            <header class="dashboard-header">
+                <div class="header-title">
+                    <h1>Panel de Control</h1>
+                    <p>Gestiona tu negocio y haz crecer tu presencia en el marketplace</p>
+                </div>
+                
+                <div class="header-actions">
+                    <div class="tooltip" data-tooltip="Notificaciones">
+                        <button class="btn btn-icon btn-outline">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notificationCount">2</span>
+                        </button>
+                    </div>
+                    
+                    <div class="tooltip" data-tooltip="Agendar">
+                        <button class="btn btn-icon btn-outline">
+                            <i class="fas fa-calendar-plus"></i>
+                        </button>
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="addNewService()">
+                        <i class="fas fa-plus"></i>
+                        Nuevo Servicio
+                    </button>
+                </div>
+            </header>
+            
+            <!-- ESTADÍSTICAS -->
+            <div class="stats-grid">
+                <div class="stat-card fade-in" style="--card-color: #3b82f6; --card-color-dark: #1d4ed8;">
+                    <div class="stat-content">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalEarnings">$0</h3>
+                            <p>Ganancias Totales</p>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+12% este mes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card fade-in" style="--card-color: #10b981; --card-color-dark: #059669;">
+                    <div class="stat-content">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Reservas Activas</p>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+5 esta semana</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card fade-in" style="--card-color: #8b5cf6; --card-color-dark: #7c3aed;">
+                    <div class="stat-content">
+                        <div class="stat-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="averageRating">0.0</h3>
+                            <p>Calificación Promedio</p>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+0.3 puntos</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="stat-card fade-in" style="--card-color: #f59e0b; --card-color-dark: #d97706;">
+                    <div class="stat-content">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="repeatClients">0</h3>
+                            <p>Clientes Recurrentes</p>
+                            <div class="stat-trend trend-up">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+8% este mes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SERVICIOS DESTACADOS -->
+            <section class="dashboard-section fade-in" id="servicesSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-tools"></i> Mis Servicios</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline btn-sm" onclick="manageServices()">
+                            <i class="fas fa-edit"></i>
+                            Gestionar
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="services-grid" id="servicesGrid">
+                    <!-- Los servicios se cargarán con JS -->
+                    <div class="loading">
+                        <div class="loader"></div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- RESERVAS RECIENTES -->
+            <section class="dashboard-section fade-in" id="bookingsSection">
+                <div class="section-header">
+                    <h3><i class="fas fa-calendar-check"></i> Reservas Recientes</h3>
+                    <div class="section-actions">
+                        <button class="btn btn-outline btn-sm" onclick="viewAllBookings()">
+                            Ver Todas
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Servicio</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookingsTableBody">
+                            <!-- Las reservas se cargarán con JS -->
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 3rem;">
+                                    <div class="loading">
+                                        <div class="loader"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <!-- CALENDARIO Y ESTADÍSTICAS -->
+            <div style="display: grid; grid-template-columns: 1fr 350px; gap: 2rem; margin-top: 2rem;">
+                <!-- GRÁFICO DE GANANCIAS -->
+                <section class="dashboard-section fade-in">
+                    <div class="section-header">
+                        <h3><i class="fas fa-chart-line"></i> Rendimiento Mensual</h3>
+                    </div>
+                    <div style="height: 250px; display: flex; align-items: center; justify-content: center;">
+                        <canvas id="earningsChart"></canvas>
+                    </div>
+                </section>
+                
+                <!-- CALENDARIO -->
+                <section class="dashboard-section fade-in">
+                    <div class="section-header">
+                        <h3><i class="fas fa-calendar-alt"></i> Calendario</h3>
+                        <div class="section-actions">
+                            <button class="btn btn-icon btn-outline" onclick="prevMonth()">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <button class="btn btn-icon btn-outline" onclick="nextMonth()">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="calendar-widget">
+                        <div class="calendar-header">
+                            <h4 id="currentMonth">Diciembre 2024</h4>
+                        </div>
+                        <div class="calendar-grid" id="calendarGrid">
+                            <!-- Días se cargarán con JS -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // ============================================
+        // CONFIGURACIÓN
+        // ============================================
+        const API_BASE_URL = 'http://localhost:5000/api';
+        let currentProvider = null;
+        let earningsChart = null;
+        
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Dashboard de Proveedor - Iniciando...');
+            
+            // Verificar autenticación
+            if (!checkAuth()) return;
+            
+            // Cargar datos del proveedor
+            loadProviderData();
+            
+            // Configurar gráfico
+            setupEarningsChart();
+            
+            // Cargar calendario
+            loadCalendar();
+            
+            // Configurar eventos
+            setupEventListeners();
+        });
+        
+        // ============================================
+        // AUTENTICACIÓN
+        // ============================================
+        function checkAuth() {
+            const token = localStorage.getItem('marketplace_token');
+            const user = JSON.parse(localStorage.getItem('marketplace_user') || '{}');
+            
+            if (!token || !user.id) {
+                alert('🔐 Debes iniciar sesión para acceder al panel');
+                window.location.href = 'index.html';
+                return false;
+            }
+            
+            if (user.role !== 'provider') {
+                alert('⚠️ Esta sección es exclusiva para proveedores');
+                window.location.href = 'index.html';
+                return false;
+            }
+            
+            return true;
+        }
+        
+        // ============================================
+        // CARGAR DATOS DEL PROVEEDOR
+        // ============================================
+        async function loadProviderData() {
+            try {
+                console.log('📥 Cargando datos del proveedor...');
+                
+                const token = localStorage.getItem('marketplace_token');
+                const user = JSON.parse(localStorage.getItem('marketplace_user'));
+                
+                // Intentar cargar desde el backend
+                const response = await fetch(`${API_BASE_URL}/providers`);
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    if (data.success && data.data) {
+                        // Buscar el proveedor del usuario actual
+                        const myProvider = data.data.find(p => p.userId === user.id);
+                        
+                        if (myProvider) {
+                            currentProvider = myProvider;
+                            displayProviderInfo(myProvider);
+                            loadServices(myProvider);
+                            loadBookings(token);
+                            updateStats(myProvider);
+                            return;
+                        }
+                    }
+                }
+                
+                // Si no hay backend o no hay proveedor, usar datos demo
+                useDemoData(user);
+                
+            } catch (error) {
+                console.log('🔄 Usando datos de demostración:', error);
+                const user = JSON.parse(localStorage.getItem('marketplace_user'));
+                useDemoData(user);
+            }
+        }
+        
+        // ============================================
+        // DATOS DE DEMOSTRACIÓN
+        // ============================================
+        function useDemoData(user) {
+            console.log('🎭 Cargando datos demo...');
+            
+            // Crear proveedor demo
+            currentProvider = {
+                id: 'demo_provider_' + Date.now(),
+                userId: user.id,
+                businessName: user.name + ' Services',
+                categories: ['Jardinería', 'Limpieza'],
+                neighborhoodsCovered: ['La Taona'],
+                services: [
+                    {
+                        id: 'service1',
+                        name: 'Mantenimiento de Jardín Premium',
+                        description: 'Servicio completo de mantenimiento mensual',
+                        price: 3500,
+                        duration: '4 horas',
+                        category: 'Jardinería'
+                    },
+                    {
+                        id: 'service2',
+                        name: 'Limpieza Profunda Residencial',
+                        description: 'Limpieza a fondo de toda la vivienda',
+                        price: 2500,
+                        duration: '3 horas',
+                        category: 'Limpieza'
+                    },
+                    {
+                        id: 'service3',
+                        name: 'Diseño de Jardín Personalizado',
+                        description: 'Diseño y planificación de espacios verdes',
+                        price: 8000,
+                        duration: '8 horas',
+                        category: 'Jardinería'
+                    }
+                ],
+                stats: {
+                    totalBookings: 24,
+                    completedBookings: 18,
+                    totalEarnings: 85600,
+                    repeatClients: 8,
+                    averageRating: 4.7
+                },
+                bookings: [
+                    {
+                        id: 'booking1',
+                        clientName: 'María González',
+                        serviceName: 'Mantenimiento de Jardín',
+                        date: '2024-01-15',
+                        time: '10:00',
+                        status: 'confirmed',
+                        price: 3500
+                    },
+                    {
+                        id: 'booking2',
+                        clientName: 'Carlos Rodríguez',
+                        serviceName: 'Limpieza Profunda',
+                        date: '2024-01-16',
+                        time: '14:00',
+                        status: 'pending',
+                        price: 2500
+                    },
+                    {
+                        id: 'booking3',
+                        clientName: 'Ana Silva',
+                        serviceName: 'Diseño de Jardín',
+                        date: '2024-01-18',
+                        time: '09:00',
+                        status: 'completed',
+                        price: 8000
+                    }
+                ]
+            };
+            
+            displayProviderInfo(currentProvider);
+            loadServices(currentProvider);
+            loadBookings();
+            updateStats(currentProvider);
+            
+            // Simular notificaciones
+            document.getElementById('pendingBookingsCount').textContent = '2';
+            document.getElementById('unreadMessagesCount').textContent = '3';
+            document.getElementById('notificationCount').textContent = '5';
+        }
+        
+        // ============================================
+        // MOSTRAR INFORMACIÓN DEL PROVEEDOR
+        // ============================================
+        function displayProviderInfo(provider) {
+            // Avatar
+            const avatar = document.getElementById('providerAvatar');
+            const initials = provider.businessName
+                .split(' ')
+                .map(word => word[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+            
+            avatar.innerHTML = initials;
+            
+            // Información
+            document.getElementById('providerName').textContent = provider.businessName;
+            document.getElementById('providerCategory').textContent = provider.categories?.join(', ') || 'Sin categoría';
+            document.getElementById('providerNeighborhood').textContent = provider.neighborhoodsCovered?.join(', ') || 'Sin barrio';
+            
+            // Actualizar título de la página
+            document.title = `${provider.businessName} | Panel de Proveedor`;
+        }
+        
+        // ============================================
+        // ACTUALIZAR ESTADÍSTICAS
+        // ============================================
+        function updateStats(provider) {
+            const stats = provider.stats || {
+                totalBookings: 0,
+                completedBookings: 0,
+                totalEarnings: 0,
+                repeatClients: 0,
+                averageRating: 0
+            };
+            
+            document.getElementById('totalEarnings').textContent = `$${stats.totalEarnings.toLocaleString()}`;
+            document.getElementById('totalBookings').textContent = stats.totalBookings;
+            document.getElementById('averageRating').textContent = stats.averageRating.toFixed(1);
+            document.getElementById('repeatClients').textContent = stats.repeatClients;
+            
+            // Actualizar contadores en sidebar
+            const pendingCount = provider.bookings?.filter(b => b.status === 'pending').length || 0;
+            document.getElementById('pendingBookingsCount').textContent = pendingCount;
+        }
+        
+        // ============================================
+        // CARGAR SERVICIOS
+        // ============================================
+        function loadServices(provider) {
+            const servicesGrid = document.getElementById('servicesGrid');
+            
+            if (!provider.services || provider.services.length === 0) {
+                servicesGrid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <i class="fas fa-tools"></i>
+                        <h4>No hay servicios registrados</h4>
+                        <p>Comienza agregando tu primer servicio</p>
+                        <button class="btn btn-primary" onclick="addNewService()" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i>
+                            Agregar Servicio
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const servicesHtml = provider.services.map(service => `
+                <div class="service-card">
+                    <div class="service-header">
+                        <span class="service-category">${service.category}</span>
+                        <div>
+                            <div class="service-price">$${service.price}</div>
+                            <div class="service-duration">${service.duration}</div>
+                        </div>
+                    </div>
+                    
+                    <h4 style="margin-bottom: 0.5rem; color: #1a202c;">${service.name}</h4>
+                    <p style="color: #64748b; font-size: 0.9rem; margin-bottom: 1rem;">${service.description}</p>
+                    
+                    <div class="service-actions">
+                        <button class="btn btn-outline btn-sm" onclick="editService('${service.id}')">
+                            <i class="fas fa-edit"></i>
+                            Editar
+                        </button>
+                        <button class="btn btn-primary btn-sm" onclick="viewServiceDetails('${service.id}')">
+                            <i class="fas fa-eye"></i>
+                            Ver
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            
+            servicesGrid.innerHTML = servicesHtml;
+        }
+        
+        // ============================================
+        // CARGAR RESERVAS
+        // ============================================
+        function loadBookings(token) {
+            const tableBody = document.getElementById('bookingsTableBody');
+            
+            // Si hay bookings en el proveedor demo
+            if (currentProvider.bookings) {
+                const bookingsHtml = currentProvider.bookings.map(booking => `
+                    <tr>
+                        <td>
+                            <div class="booking-client">
+                                <div class="client-avatar">
+                                    ${booking.clientName.split(' ').map(n => n[0]).join('')}
+                                </div>
+                                <div>
+                                    <div style="font-weight: 500;">${booking.clientName}</div>
+                                    <div style="font-size: 0.85rem; color: #718096;">Cliente</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>${booking.serviceName}</td>
+                        <td>
+                            <div>${booking.date}</div>
+                            <div style="font-size: 0.85rem; color: #718096;">${booking.time}</div>
+                        </td>
+                        <td>
+                            <span class="status-badge status-${booking.status}">
+                                <i class="fas fa-circle" style="font-size: 0.6rem;"></i>
+                                ${getStatusText(booking.status)}
+                            </span>
+                        </td>
+                        <td style="font-weight: 600; color: #1a202c;">$${booking.price}</td>
+                        <td>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="action-btn" onclick="viewBooking('${booking.id}')" title="Ver detalles">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="action-btn" onclick="confirmBooking('${booking.id}')" title="Confirmar">
+                                    <i class="fas fa-check"></i>
+                                </button>
+                                <button class="action-btn" onclick="messageClient('${booking.id}')" title="Mensaje">
+                                    <i class="fas fa-comment"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+                
+                tableBody.innerHTML = bookingsHtml;
+            } else {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6">
+                            <div class="empty-state">
+                                <i class="fas fa-calendar-times"></i>
+                                <h4>No hay reservas aún</h4>
+                                <p>Tus reservas aparecerán aquí cuando los clientes agenden tus servicios</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+        
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'Pendiente',
+                'confirmed': 'Confirmada',
+                'completed': 'Completada',
+                'cancelled': 'Cancelada'
+            };
+            return statusMap[status] || status;
+        }
+
+
+        // Agregar esta función al dashboard del proveedor
+async function cancelBookingAsProvider(bookingId) {
+    const booking = currentProvider.bookings?.find(b => b.id === bookingId);
+    if (!booking) return;
+    
+    const reason = prompt(`¿Por qué deseas cancelar la reserva de ${booking.clientName}?\n\nEj: Conflicto de horario, indisponibilidad, etc.`);
+    
+    if (!reason) return;
+    
+    if (!confirm(`¿Confirmas la cancelación de la reserva?\n\nCliente: ${booking.clientName}\nServicio: ${booking.serviceName}`)) {
+        return;
+    }
+    
+    try {
+        const token = localStorage.getItem('marketplace_token');
+        
+        // En un sistema real, aquí iría la llamada a la API
+        // Por ahora simularemos
+        showNotification('info', 'Cancelando reserva...');
+        
+        setTimeout(() => {
+            // Actualizar estado localmente
+            booking.status = 'cancelled';
+            
+            // Actualizar tabla
+            const row = document.querySelector(`tr[data-booking-id="${bookingId}"]`);
+            if (row) {
+                const statusCell = row.querySelector('.status-badge');
+                statusCell.className = 'status-badge status-cancelled';
+                statusCell.innerHTML = `
+                    <i class="fas fa-circle" style="font-size: 0.6rem;"></i>
+                    Cancelada
+                `;
+                
+                // Actualizar acciones
+                const actionCell = row.querySelector('td:last-child');
+                if (actionCell) {
+                    actionCell.innerHTML = `
+                        <span class="text-muted">
+                            Cancelada por proveedor
+                        </span>
+                    `;
+                }
+            }
+            
+            showNotification('success', '✅ Reserva cancelada. El cliente será notificado.');
+            
+        }, 1000);
+        
+    } catch (error) {
+        console.error('Error cancelando reserva:', error);
+        showNotification('error', 'Error al cancelar la reserva');
+    }
+}
+
+// Agregar botón de cancelación en las acciones del proveedor
+function loadBookings(token) {
+    // ... código existente ...
+    
+    const bookingsHtml = currentProvider.bookings.map(booking => `
+        <tr data-booking-id="${booking.id}">
+            <!-- ... otras columnas ... -->
+            <td>
+                <div style="display: flex; gap: 8px;">
+                    <!-- ... otros botones ... -->
+                    
+                    ${booking.status === 'pending' || booking.status === 'confirmed' ? `
+                        <button class="action-btn" onclick="cancelBookingAsProvider('${booking.id}')" 
+                                title="Cancelar reserva" style="color: #dc3545;">
+                            <i class="fas fa-ban"></i>
+                        </button>
+                    ` : ''}
+                </div>
+            </td>
+        </tr>
+    `).join('');
+    
+    // ... resto del código ...
+}
+        
+        // ============================================
+        // GRÁFICO DE GANANCIAS
+        // ============================================
+        function setupEarningsChart() {
+            const ctx = document.getElementById('earningsChart').getContext('2d');
+            
+            // Datos de ejemplo
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            const earnings = [4500, 5200, 4800, 6100, 7300, 8200, 7900, 8500, 9200, 8800, 9500, 10200];
+            
+            earningsChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Ganancias ($)',
+                        data: earnings,
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#3b82f6',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(26, 32, 44, 0.9)',
+                            titleColor: '#ffffff',
+                            bodyColor: '#ffffff',
+                            borderColor: '#3b82f6',
+                            borderWidth: 1
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        // ============================================
+        // CALENDARIO
+        // ============================================
+        function loadCalendar() {
+            const calendarGrid = document.getElementById('calendarGrid');
+            const currentDate = new Date();
+            const currentMonth = currentDate.getMonth();
+            const currentYear = currentDate.getFullYear();
+            
+            // Nombres de los días
+            const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            
+            // Cabecera con días
+            let calendarHtml = dayNames.map(day => `
+                <div style="font-weight: 600; color: #718096; font-size: 0.9rem;">
+                    ${day}
+                </div>
+            `).join('');
+            
+            // Obtener primer día del mes
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            
+            // Días del mes anterior
+            const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+            
+            // Agregar días del mes anterior
+            for (let i = firstDay - 1; i >= 0; i--) {
+                calendarHtml += `
+                    <div class="calendar-day" style="color: #cbd5e0;">
+                        ${prevMonthDays - i}
+                    </div>
+                `;
+            }
+            
+            // Días del mes actual
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = currentDate.getDate();
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = day === today;
+                const hasBooking = Math.random() > 0.7; // Simular reservas
+                
+                calendarHtml += `
+                    <div class="calendar-day ${isToday ? 'active' : ''} ${hasBooking ? 'has-booking' : ''}">
+                        ${day}
+                    </div>
+                `;
+            }
+            
+            // Actualizar mes actual
+            const monthNames = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 
+                              'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+            document.getElementById('currentMonth').textContent = 
+                `${monthNames[currentMonth]} ${currentYear}`;
+            
+            calendarGrid.innerHTML = calendarHtml;
+        }
+        
+        function prevMonth() {
+            // Implementar navegación entre meses
+            alert('Navegación de calendario en desarrollo');
+        }
+        
+        function nextMonth() {
+            // Implementar navegación entre meses
+            alert('Navegación de calendario en desarrollo');
+        }
+        
+        // ============================================
+        // FUNCIONALIDADES
+        // ============================================
+        function showSection(sectionId) {
+            // Implementar navegación entre secciones
+            alert(`Mostrando sección: ${sectionId} (en desarrollo)`);
+        }
+        
+        function addNewService() {
+            alert('Funcionalidad de agregar servicio en desarrollo\n\nPróximamente podrás agregar nuevos servicios directamente desde el dashboard.');
+        }
+        
+        function editService(serviceId) {
+            alert(`Editando servicio: ${serviceId}\n\nEsta funcionalidad estará disponible pronto.`);
+        }
+        
+        function viewServiceDetails(serviceId) {
+            alert(`Viendo detalles del servicio: ${serviceId}\n\nPodrás ver estadísticas, reseñas y más información.`);
+        }
+        
+        function manageServices() {
+            alert('Gestión completa de servicios en desarrollo\n\nPodrás activar/desactivar servicios, editar precios y más.');
+        }
+        
+        function viewAllBookings() {
+            alert('Viendo todas las reservas\n\nEsta vista mostrará el historial completo de reservas.');
+        }
+        
+        function viewBooking(bookingId) {
+            alert(`Viendo reserva: ${bookingId}\n\nDetalles completos de la reserva.`);
+        }
+        
+        function confirmBooking(bookingId) {
+            if (confirm('¿Confirmar esta reserva?')) {
+                alert('✅ Reserva confirmada exitosamente');
+                // Aquí iría la lógica para actualizar el estado
+            }
+        }
+        
+        function messageClient(bookingId) {
+            alert(`Enviar mensaje al cliente de la reserva: ${bookingId}\n\nSistema de mensajería interno en desarrollo.`);
+        }
+        
+        // ============================================
+        // CONFIGURACIÓN DE EVENTOS
+        // ============================================
+        function setupEventListeners() {
+            // Agregar event listeners aquí
+            console.log('✅ Event listeners configurados');
+        }
+        
+        // ============================================
+        // ANIMACIONES Y EFECTOS
+        // ============================================
+        // Agregar efecto de fade in a los elementos
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in').forEach((el, index) => {
+                el.style.animationDelay = `${index * 0.1}s`;
+            });
+        }, 100);
+    </script>
+</body>
+</html>

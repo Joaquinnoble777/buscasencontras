@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas - Buscas, Encontrás</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #7209b7;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+        }
+        
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0 50px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .booking-process {
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+        
+        .process-step {
+            padding: 30px;
+            display: block;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .step-header h2 {
+            margin: 0;
+            flex: 1;
+        }
+        
+        .selected-service-card {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .booking-form-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .duration-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        
+        .duration-btn {
+            padding: 10px 20px;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .duration-btn:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+        }
+        
+        .duration-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-dark);
+        }
+        
+        .price-summary-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin: 25px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .price-details {
+            margin: 15px 0;
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .price-row.total {
+            border-bottom: none;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+        
+        .payment-note {
+            color: var(--gray-color);
+            font-size: 0.9rem;
+            display: block;
+            margin-top: 10px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+        
+        .form-actions .btn {
+            flex: 1;
+            padding: 12px;
+        }
+        
+        .service-icon-large {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-right: 20px;
+        }
+        
+        .service-info-large {
+            flex: 1;
+        }
+        
+        .service-price-tag {
+            background: linear-gradient(135deg, var(--success-color), #27ae60);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .loading-container {
+            text-align: center;
+            padding: 60px 20px;
+        }
+        
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .service-card {
+            border: none;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: var(--shadow);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .service-card .card-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+        }
+        
+        .service-card .price-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            max-width: 400px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 60px;
+        }
+        
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 60px 0 30px;
+            }
+            
+            .process-step {
+                padding: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .duration-buttons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-home me-2"></i>
+                Buscas<span class="text-primary">,Encontrás</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#services">
+                            <i class="fas fa-concierge-bell me-1"></i> Servicios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#providers">
+                            <i class="fas fa-user-tie me-1"></i> Proveedores
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="reservas.html">
+                            <i class="fas fa-calendar-plus me-1"></i> Reservas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="provider-registration.html">
+                            <i class="fas fa-briefcase me-1"></i> Soy Proveedor
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- User Actions -->
+                <div class="d-flex align-items-center">
+                    <!-- Logged Out Actions -->
+                    <div id="loggedOutActions">
+                        <button class="btn btn-outline-light me-2" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt me-1"></i> Iniciar Sesión
+                        </button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">
+                            <i class="fas fa-user-plus me-1"></i> Registrarse
+                        </button>
+                    </div>
+                    
+                    <!-- Logged In Actions -->
+                    <div id="loggedInActions" class="d-none">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" 
+                                    data-bs-toggle="dropdown">
+                                <div class="user-avatar me-2" id="userAvatar"></div>
+                                <span id="userNameDisplay">Cuenta</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="mis-reservas.html">
+                                    <i class="fas fa-calendar-check me-2"></i> Mis Reservas
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+                                </a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center page-header-content">
+                    <h1 class="display-4 fw-bold mb-4">
+                        <i class="fas fa-calendar-plus me-3"></i> Reservar Servicio
+                    </h1>
+                    <p class="lead mb-4">Selecciona un servicio y agenda tu reserva en pocos pasos</p>
+                    <div class="d-flex justify-content-center gap-3">
+                        <span class="badge bg-light text-primary fs-6">Paso 1: Seleccionar servicio</span>
+                        <span class="badge bg-light text-muted fs-6">Paso 2: Completar datos</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Booking Process -->
+        <div class="booking-process">
+            <!-- Step 1: Select Service -->
+            <div class="process-step active" id="step1">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h2>Seleccionar Servicio</h2>
+                </div>
+                
+                <!-- Services Grid -->
+                <div class="row g-4" id="servicesContainer">
+                    <div class="col-12 loading-container">
+                        <div class="loading-spinner"></div>
+                        <h4 class="text-muted mt-3">Cargando servicios disponibles...</h4>
+                        <p class="text-muted">Por favor espera un momento</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Complete Booking (hidden initially) -->
+            <div class="process-step" id="step2" style="display: none;">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h2>Completar Reserva</h2>
+                    <button class="btn btn-outline-primary" onclick="backToStep1()">
+                        <i class="fas fa-arrow-left me-1"></i> Volver
+                    </button>
+                </div>
+                
+                <!-- Selected Service Info -->
+                <div class="selected-service-card" id="selectedServiceCard">
+                    <!-- Will be populated dynamically -->
+                </div>
+
+                <!-- Booking Form -->
+                <div class="booking-form-container">
+                    <h3 class="mb-4"><i class="fas fa-calendar-alt me-2"></i> Detalles de la Reserva</h3>
+                    
+                    <form id="bookingFormInline">
+                        <input type="hidden" id="inlineProviderId">
+                        <input type="hidden" id="inlineServiceId">
+                        <input type="hidden" id="inlineServicePrice">
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6 mb-3">
+                                <label for="inlineBookingDate" class="form-label">
+                                    <i class="fas fa-calendar-day me-1"></i> Fecha del servicio
+                                </label>
+                                <input type="date" id="inlineBookingDate" class="form-control form-control-lg" required>
+                                <div class="form-text">Selecciona la fecha del servicio</div>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label for="inlineBookingTime" class="form-label">
+                                    <i class="fas fa-clock me-1"></i> Hora
+                                </label>
+                                <input type="time" id="inlineBookingTime" class="form-control form-control-lg" 
+                                       required min="08:00" max="20:00">
+                                <div class="form-text">Horario disponible: 8:00 AM - 8:00 PM</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-hourglass-half me-1"></i> Duración del servicio
+                            </label>
+                            <div class="duration-buttons" id="durationButtons">
+                                <button type="button" class="duration-btn" data-hours="1">1 hora</button>
+                                <button type="button" class="duration-btn active" data-hours="2">2 horas</button>
+                                <button type="button" class="duration-btn" data-hours="3">3 horas</button>
+                                <button type="button" class="duration-btn" data-hours="4">4 horas</button>
+                            </div>
+                            <input type="hidden" id="inlineBookingDuration" value="2">
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="inlineBookingAddress" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i> Dirección exacta en el barrio
+                            </label>
+                            <input type="text" id="inlineBookingAddress" class="form-control form-control-lg"
+                                   placeholder="Ej: Casa 25, Calle Los Pinos, La Tahona" required>
+                            <div class="form-text">Dirección exacta donde se realizará el servicio</div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="inlineBookingNotes" class="form-label">
+                                <i class="fas fa-sticky-note me-1"></i> Notas adicionales (opcional)
+                            </label>
+                            <textarea id="inlineBookingNotes" class="form-control" rows="3"
+                                      placeholder="Especificaciones especiales, acceso, mascotas, instrucciones adicionales..."></textarea>
+                        </div>
+                        
+                        <!-- Price Summary -->
+                        <div class="price-summary-card">
+                            <h4 class="mb-3"><i class="fas fa-receipt me-2"></i> Resumen del Costo</h4>
+                            <div class="price-details">
+                                <div class="price-row">
+                                    <span>Precio por hora:</span>
+                                    <span id="inlinePricePerHour" class="fw-bold">$0</span>
+                                </div>
+                                <div class="price-row">
+                                    <span>Duración:</span>
+                                    <span id="inlineDurationDisplay">2 horas</span>
+                                </div>
+                                <div class="price-row total">
+                                    <strong>Total estimado:</strong>
+                                    <strong id="inlineTotalPrice" class="fs-4">$0</strong>
+                                </div>
+                            </div>
+                            <small class="payment-note">
+                                <i class="fas fa-info-circle me-1"></i> El pago se coordina directamente con el proveedor
+                            </small>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary btn-lg" onclick="backToStep1()">
+                                <i class="fas fa-times me-1"></i> Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-check me-1"></i> Confirmar Reserva
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Help Section -->
+        <div class="row mt-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4"><i class="fas fa-question-circle me-2 text-primary"></i> ¿Cómo funciona?</h4>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3">
+                                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-1"></i>
+                                    </div>
+                                    <h5>Elige el servicio</h5>
+                                    <p class="text-muted mb-0">Selecciona entre nuestros servicios verificados</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3">
+                                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-2"></i>
+                                    </div>
+                                    <h5>Completa los datos</h5>
+                                    <p class="text-muted mb-0">Agenda fecha, hora y proporciona detalles del servicio</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <div class="text-center p-3">
+                                    <div class="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width: 50px; height: 50px;">
+                                        <i class="fas fa-3"></i>
+                                    </div>
+                                    <h5>Confirma y listo</h5>
+                                    <p class="text-muted mb-0">Recibirás confirmación y el proveedor te contactará</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-home me-2"></i>
+                        Buscas<span class="text-primary">,Encontrás</span>
+                    </h4>
+                    <p class="mb-4 opacity-75">Servicios premium exclusivos para residentes de barrios privados.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Servicios</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#services">Jardinería</a></li>
+                        <li class="mb-2"><a href="#services">Limpieza</a></li>
+                        <li class="mb-2"><a href="#services">Chef a domicilio</a></li>
+                        <li class="mb-2"><a href="#services">Lavado de autos</a></li>
+                        <li class="mb-2"><a href="#services">Carpintería</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Para Proveedores</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="provider-registration.html">Registrarse</a></li>
+                        <li class="mb-2"><a href="index.html#how-it-works">Cómo funciona</a></li>
+                        <li class="mb-2"><a href="#">Tarifas</a></li>
+                        <li class="mb-2"><a href="#">Centro de ayuda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-4">Contacto</h5>
+                    <ul class="list-unstyled opacity-75">
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            info@buscasencontras.com
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone me-2"></i>
+                            +598 99 123 456
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            La Tahona, Montevideo
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-5 opacity-25">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 opacity-75">&copy; 2024 Marketplace Barrios Privados. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-decoration-none opacity-75 me-3">Términos y condiciones</a>
+                    <a href="#" class="text-decoration-none opacity-75 me-3">Política de privacidad</a>
+                    <a href="#" class="text-decoration-none opacity-75">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- MODALES DE AUTENTICACIÓN -->
+    <!-- ============================================ -->
+
+    <!-- Modal de Login -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-sign-in-alt fa-3x text-primary"></i>
+                        </div>
+                        <h4>Bienvenido de nuevo</h4>
+                        <p class="text-muted">Accede a tu cuenta para reservar servicios</p>
+                    </div>
+                    
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">
+                                <i class="fas fa-envelope me-1"></i> Email
+                            </label>
+                            <input type="email" class="form-control" id="loginEmail" 
+                                   placeholder="tu@email.com" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">
+                                <i class="fas fa-lock me-1"></i> Contraseña
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginPassword" 
+                                       placeholder="••••••••" required>
+                                <button class="btn btn-outline-secondary" type="button" 
+                                        onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mt-3">
+                            <small>
+                                <i class="fas fa-info-circle me-1"></i>
+                                Usuario demo: <strong>demo@lataona.com</strong> / <strong>demo123</strong>
+                            </small>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-1"></i> Iniciar Sesión
+                        </button>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">
+                                ¿No tenés cuenta? 
+                                <a href="#" class="text-decoration-none" onclick="showRegisterModal()">
+                                    Registrate aquí
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Crear Cuenta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-user-plus fa-3x text-primary"></i>
+                        </div>
+                        <h4>Únete a nuestra comunidad</h4>
+                        <p class="text-muted">Registrate para acceder a servicios exclusivos</p>
+                    </div>
+                    
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label for="registerName" class="form-label">
+                                <i class="fas fa-user me-1"></i> Nombre completo
+                            </label>
+                            <input type="text" class="form-control" id="registerName" 
+                                   placeholder="Juan Pérez" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="registerEmail" class="form-label">
+                                <i class="fas fa-envelope me-1"></i> Email
+                            </label>
+                            <input type="email" class="form-control" id="registerEmail" 
+                                   placeholder="tu@email.com" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="registerPassword" class="form-label">
+                                <i class="fas fa-lock me-1"></i> Contraseña
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="registerPassword" 
+                                       placeholder="••••••••" minlength="6" required>
+                                <button class="btn btn-outline-secondary" type="button" 
+                                        onclick="togglePassword('registerPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-text">Mínimo 6 caracteres</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="registerPhone" class="form-label">
+                                <i class="fas fa-phone me-1"></i> Teléfono
+                            </label>
+                            <input type="tel" class="form-control" id="registerPhone" 
+                                   placeholder="099 123 456" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="registerAddress" class="form-label">
+                                <i class="fas fa-home me-1"></i> Dirección en el barrio
+                            </label>
+                            <input type="text" class="form-control" id="registerAddress" 
+                                   placeholder="Calle Principal 123, Casa 8" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-user-plus me-1"></i> Registrarse
+                        </button>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">
+                                ¿Ya tenés cuenta? 
+                                <a href="#" class="text-decoration-none" onclick="showLoginModal()">
+                                    Iniciá sesión aquí
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="alert alert-dismissible fade show mb-0" role="alert">
+            <i class="notification-icon me-2"></i>
+            <span class="notification-message"></span>
+            <button type="button" class="btn-close" onclick="hideNotification()"></button>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ============================================
+        // CONFIGURACIÓN
+        // ============================================
+        const API_URL = 'http://localhost:5000/api';
+        let currentUser = null;
+        let selectedService = null;
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Página de reservas iniciada');
+            
+            // Verificar autenticación
+            checkAuth();
+            
+            // Cargar servicios
+            loadServicesForBooking();
+            
+            // Configurar formularios
+            setupForms();
+            
+            // Configurar botones de duración
+            setupDurationButtons();
+            
+            console.log('✅ Página de reservas lista');
+        });
+
+        // ============================================
+        // AUTENTICACIÓN
+        // ============================================
+        function checkAuth() {
+            const token = localStorage.getItem('marketplace_token');
+            const userStr = localStorage.getItem('marketplace_user');
+            
+            if (token && userStr) {
+                try {
+                    currentUser = JSON.parse(userStr);
+                    updateUIForLoggedInUser();
+                } catch (e) {
+                    console.error('Error parseando usuario:', e);
+                    logout();
+                }
+            } else {
+                updateUIForLoggedOutUser();
+            }
+        }
+
+        function updateUIForLoggedInUser() {
+            document.getElementById('loggedOutActions').classList.add('d-none');
+            document.getElementById('loggedInActions').classList.remove('d-none');
+            
+            // Actualizar avatar y nombre
+            const userName = currentUser.name.split(' ')[0];
+            const displayName = userName.length > 12 ? `${userName.substring(0, 10)}...` : userName;
+            document.getElementById('userNameDisplay').textContent = displayName;
+            
+            // Generar avatar con iniciales
+            const initials = currentUser.name
+                .split(' ')
+                .map(name => name[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+            document.getElementById('userAvatar').textContent = initials;
+        }
+
+        function updateUIForLoggedOutUser() {
+            document.getElementById('loggedOutActions').classList.remove('d-none');
+            document.getElementById('loggedInActions').classList.add('d-none');
+        }
+
+        function logout() {
+            localStorage.removeItem('marketplace_token');
+            localStorage.removeItem('marketplace_user');
+            currentUser = null;
+            
+            updateUIForLoggedOutUser();
+            showNotification('info', 'Sesión cerrada exitosamente');
+        }
+
+        // ============================================
+        // FUNCIONES DE MODALES
+        // ============================================
+        function showLoginModal() {
+            const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+            modal.show();
+        }
+
+        function showRegisterModal() {
+            const modal = new bootstrap.Modal(document.getElementById('registerModal'));
+            modal.show();
+        }
+
+        // ============================================
+        // FUNCIONES DE SERVICIOS
+        // ============================================
+        async function loadServicesForBooking() {
+            try {
+                showLoading(true);
+                
+                const response = await fetch(`${API_URL}/services`);
+                const data = await response.json();
+                
+                let services = [];
+                
+                if (data.success && data.data) {
+                    services = data.data;
+                } else {
+                    // Datos de demo
+                    services = [
+                        {
+                            _id: '1',
+                            name: 'Jardinería Premium',
+                            description: 'Mantenimiento y diseño completo de jardines con plantas nativas y sistema de riego automático.',
+                            category: 'Jardinería',
+                            price: 3500,
+                            hourly: true,
+                            icon: '🌿',
+                            provider: {
+                                _id: '1',
+                                businessName: 'Jardinería Elegante'
+                            }
+                        },
+                        {
+                            _id: '2',
+                            name: 'Limpieza Profunda Residencial',
+                            description: 'Limpieza a fondo de toda la vivienda con productos ecológicos y atención al detalle.',
+                            category: 'Limpieza',
+                            price: 2800,
+                            hourly: true,
+                            icon: '🧹',
+                            provider: {
+                                _id: '2',
+                                businessName: 'Clean Home Pro'
+                            }
+                        },
+                        {
+                            _id: '3',
+                            name: 'Chef a Domicilio Gourmet',
+                            description: 'Cena gourmet para 4 personas con menú personalizado y servicio de chef profesional.',
+                            category: 'Gastronomía',
+                            price: 4500,
+                            perPerson: true,
+                            icon: '👨‍🍳',
+                            provider: {
+                                _id: '3',
+                                businessName: 'Chef Gourmet a Domicilio'
+                            }
+                        },
+                        {
+                            _id: '4',
+                            name: 'Lavado de Autos Premium',
+                            description: 'Lavado completo interior y exterior con productos premium y atención al detalle.',
+                            category: 'Automotriz',
+                            price: 1200,
+                            icon: '🚗',
+                            provider: {
+                                _id: '4',
+                                businessName: 'Auto Clean Pro'
+                            }
+                        }
+                    ];
+                }
+                
+                displayServicesForBooking(services);
+                
+            } catch (error) {
+                console.error('Error cargando servicios:', error);
+                showNotification('error', 'Error al cargar servicios. Usando datos de demo.');
+                loadDemoServices();
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        function displayServicesForBooking(services) {
+            const container = document.getElementById('servicesContainer');
+            
+            if (!services || services.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <div class="mb-4">
+                            <i class="fas fa-concierge-bell fa-4x text-muted"></i>
+                        </div>
+                        <h4 class="text-muted mb-3">No hay servicios disponibles</h4>
+                        <p class="text-muted mb-4">Pronto tendremos más servicios para tu barrio</p>
+                        <button class="btn btn-outline-primary" onclick="loadServicesForBooking()">
+                            <i class="fas fa-redo me-1"></i> Reintentar
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            const servicesHtml = services.map(service => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card service-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="card-icon">
+                                    ${service.icon || '🔧'}
+                                </div>
+                                <span class="price-badge">
+                                    $${service.price}${service.hourly ? '/hora' : ''}${service.perPerson ? '/persona' : ''}
+                                </span>
+                            </div>
+                            
+                            <h5 class="card-title mb-3">${service.name}</h5>
+                            <p class="card-text text-muted mb-3">${service.description}</p>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="badge bg-secondary me-2">${service.category}</span>
+                                <small class="text-muted">
+                                    <i class="fas fa-user-tie me-1"></i> ${service.provider?.businessName || 'Proveedor'}
+                                </small>
+                            </div>
+                            
+                            <button class="btn btn-primary w-100" onclick="selectServiceForBooking(${JSON.stringify(service).replace(/"/g, '&quot;')})">
+                                <i class="fas fa-calendar-plus me-1"></i> Reservar Este Servicio
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            container.innerHTML = servicesHtml;
+        }
+
+        function loadDemoServices() {
+            const demoData = [
+                {
+                    _id: '1',
+                    name: 'Servicio de Jardinería',
+                    description: 'Mantenimiento completo de jardines para barrios privados.',
+                    category: 'Jardinería',
+                    price: 3500,
+                    hourly: true,
+                    icon: '🌿',
+                    provider: { businessName: 'Jardinería Elegante' }
+                },
+                {
+                    _id: '2',
+                    name: 'Limpieza Residencial',
+                    description: 'Servicio profesional de limpieza para tu hogar.',
+                    category: 'Limpieza',
+                    price: 2800,
+                    hourly: true,
+                    icon: '🧹',
+                    provider: { businessName: 'Clean Home Pro' }
+                }
+            ];
+            
+            displayServicesForBooking(demoData);
+        }
+
+        function selectServiceForBooking(service) {
+            selectedService = service;
+            
+            // Cambiar al paso 2
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+            
+            // Actualizar información del servicio seleccionado
+            updateSelectedServiceCard(service);
+            
+            // Configurar formulario
+            setupBookingForm(service);
+        }
+
+        function updateSelectedServiceCard(service) {
+            const card = document.getElementById('selectedServiceCard');
+            
+            card.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <div class="service-icon-large">
+                        ${service.icon || '🔧'}
+                    </div>
+                    <div class="service-info-large">
+                        <h3 class="mb-2">${service.name}</h3>
+                        <p class="text-muted mb-3">${service.description}</p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-primary">${service.category}</span>
+                            <span class="badge bg-secondary">
+                                <i class="fas fa-user-tie me-1"></i> ${service.provider?.businessName || 'Proveedor'}
+                            </span>
+                            <span class="service-price-tag">
+                                $${service.price}${service.hourly ? '/hora' : ''}${service.perPerson ? '/persona' : ''}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupBookingForm(service) {
+            // Configurar campos ocultos
+            document.getElementById('inlineProviderId').value = service.provider?._id || service.providerId || '1';
+            document.getElementById('inlineServiceId').value = service._id;
+            document.getElementById('inlineServicePrice').value = service.price;
+            document.getElementById('inlinePricePerHour').textContent = `$${service.price}`;
+            
+            // Configurar fecha mínima (mañana)
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const minDate = tomorrow.toISOString().split('T')[0];
+            
+            const dateInput = document.getElementById('inlineBookingDate');
+            dateInput.min = minDate;
+            
+            // Si es hoy después de las 8 PM, establecer fecha para mañana
+            const now = new Date();
+            if (now.getHours() >= 20) {
+                tomorrow.setDate(tomorrow.getDate() + 1);
+            }
+            
+            dateInput.value = minDate;
+            
+            // Si el usuario está logueado, llenar dirección automáticamente
+            if (currentUser && currentUser.address) {
+                const address = `${currentUser.address}${currentUser.unitNumber ? ` - ${currentUser.unitNumber}` : ''}`;
+                document.getElementById('inlineBookingAddress').value = address;
+            }
+            
+            // Actualizar precio
+            updateInlinePrice();
+            
+            // Desplazar hacia arriba para mostrar el formulario
+            window.scrollTo({ top: 400, behavior: 'smooth' });
+        }
+
+        function backToStep1() {
+            document.getElementById('step2').style.display = 'none';
+            document.getElementById('step1').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================
+        // FUNCIONES DEL FORMULARIO
+        // ============================================
+        function setupForms() {
+            // Formulario de login
+            document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value;
+                
+                if (!email || !password) {
+                    showNotification('error', 'Por favor completa todos los campos');
+                    return;
+                }
+                
+                showNotification('info', 'Iniciando sesión...');
+                
+                try {
+                    const response = await fetch(`${API_URL}/auth/login`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        localStorage.setItem('marketplace_token', data.token);
+                        localStorage.setItem('marketplace_user', JSON.stringify(data.user));
+                        
+                        currentUser = data.user;
+                        updateUIForLoggedInUser();
+                        
+                        // Cerrar modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                        if (modal) modal.hide();
+                        
+                        showNotification('success', '¡Inicio de sesión exitoso!');
+                    } else {
+                        showNotification('error', data.error || 'Credenciales incorrectas');
+                    }
+                } catch (error) {
+                    console.error('Error en login:', error);
+                    showNotification('error', 'Error de conexión');
+                }
+            });
+            
+            // Formulario de registro
+            document.getElementById('registerForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const userData = {
+                    name: document.getElementById('registerName').value.trim(),
+                    email: document.getElementById('registerEmail').value.trim(),
+                    password: document.getElementById('registerPassword').value,
+                    phone: document.getElementById('registerPhone').value.trim(),
+                    address: document.getElementById('registerAddress').value.trim(),
+                    neighborhood: 'La Tahona',
+                    unitNumber: 'Casa 1'
+                };
+                
+                if (!userData.name || !userData.email || !userData.password) {
+                    showNotification('error', 'Por favor completa todos los campos requeridos');
+                    return;
+                }
+                
+                if (userData.password.length < 6) {
+                    showNotification('error', 'La contraseña debe tener al menos 6 caracteres');
+                    return;
+                }
+                
+                showNotification('info', 'Creando tu cuenta...');
+                
+                try {
+                    const response = await fetch(`${API_URL}/auth/register`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(userData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        localStorage.setItem('marketplace_token', data.token);
+                        localStorage.setItem('marketplace_user', JSON.stringify(data.user));
+                        
+                        currentUser = data.user;
+                        updateUIForLoggedInUser();
+                        
+                        // Cerrar modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+                        if (modal) modal.hide();
+                        
+                        showNotification('success', '¡Cuenta creada exitosamente!');
+                    } else {
+                        showNotification('error', data.error || 'Error en el registro');
+                    }
+                } catch (error) {
+                    console.error('Error en registro:', error);
+                    showNotification('error', 'Error de conexión');
+                }
+            });
+            
+            // Formulario de reserva
+            document.getElementById('bookingFormInline').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                // Verificar autenticación
+                if (!currentUser) {
+                    showNotification('warning', 'Debes iniciar sesión para reservar');
+                    showLoginModal();
+                    return;
+                }
+                
+                const token = localStorage.getItem('marketplace_token');
+                
+                const bookingData = {
+                    providerId: document.getElementById('inlineProviderId').value,
+                    serviceId: document.getElementById('inlineServiceId').value,
+                    date: document.getElementById('inlineBookingDate').value,
+                    time: document.getElementById('inlineBookingTime').value,
+                    duration: parseInt(document.getElementById('inlineBookingDuration').value),
+                    persons: 1,
+                    address: document.getElementById('inlineBookingAddress').value.trim(),
+                    notes: document.getElementById('inlineBookingNotes').value.trim(),
+                    totalPrice: parseInt(document.getElementById('inlineTotalPrice').textContent.replace('$', ''))
+                };
+                
+                // Validaciones
+                if (!bookingData.date) {
+                    showNotification('error', 'Por favor selecciona una fecha');
+                    return;
+                }
+                
+                if (!bookingData.time) {
+                    showNotification('error', 'Por favor selecciona una hora');
+                    return;
+                }
+                
+                if (!bookingData.address) {
+                    showNotification('error', 'Por favor ingresa la dirección');
+                    return;
+                }
+                
+                showNotification('info', 'Creando tu reserva...');
+                
+                try {
+                    const response = await fetch(`${API_URL}/bookings`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(bookingData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.success) {
+                        showNotification('success', '¡Reserva creada exitosamente!');
+                        
+                        // Redirigir a mis reservas después de 2 segundos
+                        setTimeout(() => {
+                            window.location.href = 'mis-reservas.html';
+                        }, 2000);
+                    } else {
+                        showNotification('error', data.error || 'Error al crear la reserva');
+                    }
+                } catch (error) {
+                    console.error('Error creando reserva:', error);
+                    showNotification('error', 'Error de conexión. Simulando reserva...');
+                    
+                    // Simular reserva exitosa
+                    setTimeout(() => {
+                        showNotification('success', '¡Reserva simulada exitosamente! (Modo demo)');
+                        setTimeout(() => {
+                            window.location.href = 'mis-reservas.html';
+                        }, 2000);
+                    }, 1000);
+                }
+            });
+        }
+
+        function setupDurationButtons() {
+            document.querySelectorAll('.duration-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // Remover clase active de todos los botones
+                    document.querySelectorAll('.duration-btn').forEach(b => {
+                        b.classList.remove('active');
+                    });
+                    
+                    // Agregar clase active al botón clickeado
+                    this.classList.add('active');
+                    
+                    // Actualizar valor del campo oculto
+                    const hours = parseInt(this.dataset.hours);
+                    document.getElementById('inlineBookingDuration').value = hours;
+                    
+                    // Actualizar precio
+                    updateInlinePrice();
+                });
+            });
+        }
+
+        function updateInlinePrice() {
+            const price = parseInt(document.getElementById('inlineServicePrice').value) || 0;
+            const hours = parseInt(document.getElementById('inlineBookingDuration').value) || 2;
+            const total = price * hours;
+            
+            document.getElementById('inlineTotalPrice').textContent = `$${total}`;
+            document.getElementById('inlineDurationDisplay').textContent = `${hours} hora${hours > 1 ? 's' : ''}`;
+            
+            // Actualizar el campo totalPrice en el formulario
+            const totalPriceField = document.querySelector('input[name="totalPrice"]');
+            if (totalPriceField) {
+                totalPriceField.value = total;
+            }
+        }
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const button = field.parentElement.querySelector('button');
+            const icon = button.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                field.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        // ============================================
+        // UTILIDADES
+        // ============================================
+        function showLoading(show) {
+            const container = document.getElementById('servicesContainer');
+            if (!container) return;
+            
+            if (show) {
+                container.innerHTML = `
+                    <div class="col-12 loading-container">
+                        <div class="loading-spinner"></div>
+                        <h4 class="text-muted mt-3">Cargando servicios disponibles...</h4>
+                        <p class="text-muted">Por favor espera un momento</p>
+                    </div>
+                `;
+            }
+        }
+
+        function showNotification(type, message) {
+            const notification = document.getElementById('notification');
+            const alert = notification.querySelector('.alert');
+            const icon = notification.querySelector('.notification-icon');
+            const messageSpan = notification.querySelector('.notification-message');
+            
+            // Configurar tipo
+            alert.className = `alert alert-${type} alert-dismissible fade show mb-0`;
+            icon.className = `notification-icon fas ${
+                type === 'success' ? 'fa-check-circle' :
+                type === 'error' ? 'fa-exclamation-circle' :
+                type === 'warning' ? 'fa-exclamation-triangle' :
+                'fa-info-circle'
+            }`;
+            messageSpan.textContent = message;
+            
+            // Mostrar
+            notification.classList.add('show');
+            
+            // Ocultar automáticamente después de 5 segundos
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('show');
+        }
+
+        // ============================================
+        // INICIALIZACIÓN DE FECHA Y HORA
+        // ============================================
+        function setupDateTimeDefaults() {
+            // Configurar hora por defecto (próxima hora disponible)
+            const now = new Date();
+            let nextHour = now.getHours() + 1;
+            
+            if (nextHour < 8) nextHour = 8;
+            if (nextHour > 20) nextHour = 8; // Si es después de las 8 PM, mañana a las 8 AM
+            
+            const timeString = nextHour.toString().padStart(2, '0') + ':00';
+            document.getElementById('inlineBookingTime').value = timeString;
+        }
+
+        // Ejecutar configuración de fecha/hora cuando el DOM esté listo
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', setupDateTimeDefaults);
+        } else {
+            setupDateTimeDefaults();
+        }
+    </script>
+</body>
+</html>

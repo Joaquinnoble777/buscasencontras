@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Proveedor | Marketplace Buscas?</title>
+    <link rel="stylesheet" href="/frontend/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Estilos específicos para registro de proveedores */
+        .registration-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+        
+        .form-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-item {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: var(--radius);
+            margin-bottom: 1rem;
+            border: 1px solid var(--light-gray);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .service-item input,
+        .service-item textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--radius);
+        }
+        
+        .service-item textarea {
+            grid-column: span 2;
+            resize: vertical;
+            min-height: 60px;
+        }
+        
+        .add-service-btn {
+            width: 100%;
+            padding: 1rem;
+            background: transparent;
+            border: 2px dashed var(--gray);
+            border-radius: var(--radius);
+            color: var(--gray);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .add-service-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+        
+        .preview-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+        }
+        
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .category-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px;
+            background: var(--light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .category-checkbox:hover {
+            background: #EFF6FF;
+            border-color: var(--primary-color);
+        }
+        
+        .category-checkbox input[type="checkbox"] {
+            margin: 0;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .days-grid label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 10px;
+            background: var(--light);
+            border-radius: var(--radius);
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .days-grid input[type="checkbox"] {
+            margin-bottom: 5px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            justify-content: flex-end;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .service-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .form-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar simplificado -->
+    <nav class="navbar" style="position: relative; margin-bottom: 2rem;">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-home"></i>
+                <span>Buscas<span class="highlight">,Encontrás</span></span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" onclick="window.location.href='index.html'">
+                    <i class="fas fa-arrow-left"></i> Volver al inicio
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="registration-container">
+        <h1><i class="fas fa-store"></i> Registro de Proveedor</h1>
+        <p>Completa el formulario para ofrecer tus servicios en nuestro marketplace</p>
+        
+        <form id="providerRegistrationForm">
+            <!-- Sección 1: Información del Negocio -->
+            <div class="form-section">
+                <h3><i class="fas fa-building"></i> Información del Negocio</h3>
+                
+                <div class="form-group">
+                    <label>Nombre del Negocio *</label>
+                    <input type="text" id="businessName" required placeholder="Ej: Jardinería Elegante">
+                </div>
+                
+                <div class="form-group">
+                    <label>Descripción *</label>
+                    <textarea id="businessDescription" rows="3" required 
+                        placeholder="Describe tu negocio, experiencia, especialidades..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label>Slogan o frase destacada</label>
+                    <input type="text" id="slogan" placeholder="Ej: Tu jardín, nuestro arte">
+                </div>
+            </div>
+            
+            <!-- Sección 2: Categorías y Servicios -->
+            <div class="form-section">
+                <h3><i class="fas fa-tags"></i> Categorías y Servicios</h3>
+                
+                <div class="form-group">
+                    <label>Categorías *</label>
+                    <div class="categories-grid">
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Jardinería"> 🌿 Jardinería
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Limpieza"> 🧹 Limpieza del hogar
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Chef"> 👨‍🍳 Chef a domicilio
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Autos"> 🚗 Lavado de autos
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Carpintería"> 🪑 Carpintería
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Plomería"> 🔧 Plomería
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Electricidad"> 💡 Electricidad
+                        </label>
+                        <label class="category-checkbox">
+                            <input type="checkbox" name="categories" value="Niñera"> 👶 Niñera
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Barrios que cubrís *</label>
+                    <select id="neighborhoods" multiple required style="width: 100%; padding: 10px;">
+                        <option value="La Taona" selected>La Taona</option>
+                        <option value="Pocitos">Pocitos</option>
+                        <option value="Malvín">Malvín</option>
+                    </select>
+                    <small>Mantén CTRL (Cmd en Mac) para seleccionar múltiples</small>
+                </div>
+                
+                <div id="servicesContainer">
+                    <h4>Servicios que ofrecés</h4>
+                    <div class="service-item" id="serviceTemplate">
+                        <div>
+                            <input type="text" placeholder="Nombre del servicio *" class="service-name" required>
+                            <small>Ej: Mantenimiento mensual de jardín</small>
+                        </div>
+                        <div>
+                            <input type="number" placeholder="Precio $ *" class="service-price" required min="0" step="100">
+                            <small>Precio en pesos uruguayos</small>
+                        </div>
+                        <textarea placeholder="Descripción del servicio (opcional)" rows="2" class="service-description"></textarea>
+                        <div>
+                            <input type="text" placeholder="Duración (ej: 2 horas)" class="service-duration">
+                            <small>Tiempo estimado</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="button" class="add-service-btn" onclick="addService()">
+                    <i class="fas fa-plus"></i> Agregar otro servicio
+                </button>
+            </div>
+            
+            <!-- Sección 3: Disponibilidad -->
+            <div class="form-section">
+                <h3><i class="fas fa-clock"></i> Disponibilidad</h3>
+                
+                <div class="form-group">
+                    <label>Días de trabajo *</label>
+                    <div class="days-grid">
+                        <label><input type="checkbox" name="days" value="Lunes" checked> Lun</label>
+                        <label><input type="checkbox" name="days" value="Martes" checked> Mar</label>
+                        <label><input type="checkbox" name="days" value="Miércoles" checked> Mié</label>
+                        <label><input type="checkbox" name="days" value="Jueves" checked> Jue</label>
+                        <label><input type="checkbox" name="days" value="Viernes" checked> Vie</label>
+                        <label><input type="checkbox" name="days" value="Sábado"> Sáb</label>
+                        <label><input type="checkbox" name="days" value="Domingo"> Dom</label>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Horario de inicio *</label>
+                        <input type="time" id="startTime" value="08:00" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Horario de fin *</label>
+                        <input type="time" id="endTime" value="18:00" required>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sección 4: Información de Contacto -->
+            <div class="form-section">
+                <h3><i class="fas fa-address-book"></i> Información de Contacto</h3>
+                
+                <div class="form-group">
+                    <label>Teléfono de contacto *</label>
+                    <input type="tel" id="contactPhone" required placeholder="099 123 456">
+                    <small>Este número será visible para los clientes</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>Email de contacto *</label>
+                    <input type="email" id="contactEmail" required placeholder="contacto@tunegocio.com">
+                    <small>Para que los clientes te contacten</small>
+                </div>
+                
+                <div class="form-group terms">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="providerTerms" required>
+                        <span>Acepto los <a href="#" onclick="showTerms()">Términos para Proveedores</a> y autorizo el uso de mis datos para contactos comerciales.</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Botones de acción -->
+            <div class="form-actions">
+                <button type="button" class="btn btn-outline" onclick="window.history.back()">
+                    <i class="fas fa-times"></i> Cancelar
+                </button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                    <i class="fas fa-check"></i> Registrar como Proveedor
+                </button>
+            </div>
+        </form>
+        
+        <!-- Vista previa -->
+        <div class="preview-card" id="previewCard" style="display: none;">
+            <h3><i class="fas fa-eye"></i> Vista Previa de tu Negocio</h3>
+            <div id="previewContent">
+                <!-- Se llenará con JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div id="loadingOverlay" style="
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.7);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+    ">
+        <div style="text-align: center;">
+            <div class="loader" style="
+                width: 50px;
+                height: 50px;
+                border: 5px solid #f3f3f3;
+                border-top: 5px solid var(--primary-color);
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+                margin: 0 auto 20px;
+            "></div>
+            <p id="loadingText">Registrando proveedor...</p>
+        </div>
+    </div>
+
+  <script>
+    const API_BASE_URL = 'http://localhost:5000/api';
+    let serviceCount = 1;
+    
+    // 1. AGREGAR SERVICIOS
+    function addService() {
+        const container = document.getElementById('servicesContainer');
+        const template = document.getElementById('serviceTemplate').cloneNode(true);
+        template.id = '';
+        template.style.display = 'grid';
+        
+        // Botón para eliminar (excepto el primero)
+        if (serviceCount > 0) {
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'btn btn-outline btn-sm';
+            deleteBtn.style.gridColumn = 'span 2';
+            deleteBtn.style.marginTop = '10px';
+            deleteBtn.innerHTML = '<i class="fas fa-trash"></i> Eliminar servicio';
+            deleteBtn.onclick = function() {
+                template.remove();
+            };
+            template.appendChild(deleteBtn);
+        }
+        
+        container.appendChild(template);
+        serviceCount++;
+        console.log('➕ Servicio agregado, total:', serviceCount);
+    }
+    
+    // 2. VISTA PREVIA
+    function updatePreview() {
+        const businessName = document.getElementById('businessName').value;
+        if (businessName) {
+            document.getElementById('previewCard').style.display = 'block';
+            document.getElementById('previewContent').innerHTML = `
+                <h4>${businessName}</h4>
+                <p>Pronto aparecerás en nuestra plataforma</p>
+            `;
+        }
+    }
+    
+    // 3. VERIFICAR AUTENTICACIÓN
+    function checkAuth() {
+        const token = localStorage.getItem('marketplace_token');
+        const userStr = localStorage.getItem('marketplace_user');
+        
+        console.log('🔐 Verificando autenticación...');
+        console.log('Token:', token ? '✅ Presente' : '❌ Ausente');
+        console.log('Usuario:', userStr);
+        
+        if (!token || !userStr) {
+            alert('⚠️ Debes iniciar sesión primero');
+            window.location.href = 'index.html';
+            return false;
+        }
+        
+        try {
+            const user = JSON.parse(userStr);
+            console.log('Usuario parseado:', user);
+            
+            // Si ya es proveedor, redirigir al dashboard
+            if (user.role === 'provider') {
+                alert('✅ Ya eres un proveedor registrado');
+                window.location.href = 'provider-dashboard.html';
+                return false;
+            }
+            
+            return { token, user };
+        } catch (e) {
+            console.error('Error parseando usuario:', e);
+            return false;
+        }
+    }
+    
+    // 4. VALIDAR FORMULARIO (VERSIÓN SIMPLIFICADA)
+    function validateForm() {
+        console.log('📋 Validando formulario...');
+        
+        const businessName = document.getElementById('businessName').value.trim();
+        const categories = Array.from(document.querySelectorAll('input[name="categories"]:checked'));
+        const neighborhoods = Array.from(document.getElementById('neighborhoods').selectedOptions);
+        
+        // Obtener servicios
+        const serviceItems = Array.from(document.querySelectorAll('.service-item'));
+        const services = serviceItems.map(item => {
+            const name = item.querySelector('.service-name')?.value.trim();
+            const price = item.querySelector('.service-price')?.value;
+            return {
+                name,
+                price: price ? parseFloat(price) : 0,
+                description: item.querySelector('.service-description')?.value.trim() || '',
+                duration: item.querySelector('.service-duration')?.value.trim() || '1 hora'
+            };
+        }).filter(s => s.name && s.price > 0);
+        
+        console.log('Servicios encontrados:', services);
+        
+        // Validaciones básicas
+        if (!businessName) {
+            alert('❌ El nombre del negocio es requerido');
+            return false;
+        }
+        
+        if (categories.length === 0) {
+            alert('❌ Selecciona al menos una categoría');
+            return false;
+        }
+        
+        if (neighborhoods.length === 0) {
+            alert('❌ Selecciona al menos un barrio');
+            return false;
+        }
+        
+        if (services.length === 0) {
+            alert('❌ Debes agregar al menos un servicio con nombre y precio');
+            return false;
+        }
+        
+        if (!document.getElementById('providerTerms').checked) {
+            alert('❌ Debes aceptar los términos y condiciones');
+            return false;
+        }
+        
+        // Datos validados
+        return {
+            businessName,
+            description: document.getElementById('businessDescription').value.trim(),
+            slogan: document.getElementById('slogan').value.trim(),
+            categories: categories.map(c => c.value),
+            neighborhoodsCovered: neighborhoods.map(n => n.value),
+            services
+        };
+    }
+    
+    // 5. MANEJAR ENVÍO DEL FORMULARIO
+    async function handleSubmit(e) {
+        e.preventDefault();
+        console.log('🚀 Iniciando envío del formulario...');
+        
+        // Verificar autenticación
+        const auth = checkAuth();
+        if (!auth) {
+            console.log('❌ Autenticación fallida');
+            return;
+        }
+        
+        // Validar formulario
+        const formData = validateForm();
+        if (!formData) {
+            console.log('❌ Validación fallida');
+            return;
+        }
+        
+        console.log('📦 Datos a enviar:', formData);
+        
+        // Mostrar loading
+        const submitBtn = document.getElementById('submitBtn');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+        submitBtn.disabled = true;
+        
+        try {
+            // Intentar conectar al backend
+            console.log('🌐 Conectando a:', `${API_BASE_URL}/providers`);
+            
+            const response = await fetch(`${API_BASE_URL}/providers`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${auth.token}`
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            console.log('📥 Respuesta del servidor - Status:', response.status);
+            
+            if (response.ok) {
+                const data = await response.json();
+                console.log('✅ Respuesta completa:', data);
+                
+                if (data.success) {
+                    // Actualizar usuario en localStorage
+                    const user = auth.user;
+                    user.role = 'provider';
+                    localStorage.setItem('marketplace_user', JSON.stringify(user));
+                    
+                    alert('🎉 ¡Felicidades! Ahora eres un proveedor registrado.');
+                    window.location.href = 'provider-dashboard.html';
+                    return;
+                }
+            }
+            
+            // Si llega aquí, usar modo demo
+            console.log('🔄 Usando modo demo...');
+            await registerInDemoMode(auth.user, formData);
+            
+        } catch (error) {
+            console.error('❌ Error en la conexión:', error);
+            await registerInDemoMode(auth.user, formData);
+        } finally {
+            // Restaurar botón
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+        }
+    }
+    
+    // 6. MODO DEMO (fallback)
+    async function registerInDemoMode(user, providerData) {
+        console.log('🎭 Registrando en modo demo...');
+        
+        // Crear proveedor demo
+        const demoProvider = {
+            id: 'demo_provider_' + Date.now(),
+            userId: user.id,
+            ...providerData,
+            createdAt: new Date().toISOString(),
+            rating: 0,
+            isVerified: false
+        };
+        
+        // Guardar en localStorage
+        let providers = [];
+        try {
+            const stored = localStorage.getItem('marketplace_providers');
+            if (stored) {
+                providers = JSON.parse(stored);
+            }
+        } catch (e) {
+            console.log('Creando nueva lista de proveedores');
+        }
+        
+        providers.push(demoProvider);
+        localStorage.setItem('marketplace_providers', JSON.stringify(providers));
+        
+        // Actualizar rol del usuario
+        user.role = 'provider';
+        localStorage.setItem('marketplace_user', JSON.stringify(user));
+        
+        // Esperar un momento
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        alert('✅ ¡Registro exitoso en modo demo!\n\n' +
+              `Negocio: ${providerData.businessName}\n` +
+              'Redirigiendo al dashboard...');
+        
+        window.location.href = 'provider-dashboard.html';
+    }
+    
+    // 7. INICIALIZACIÓN
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('🚀 Página cargada, inicializando...');
+        
+        // Verificar autenticación
+        const auth = checkAuth();
+        if (!auth) return;
+        
+        console.log('✅ Usuario autenticado:', auth.user.name);
+        
+        // Pre-llenar contacto si está disponible
+        if (auth.user.phone) {
+            document.getElementById('contactPhone').value = auth.user.phone;
+        }
+        if (auth.user.email) {
+            document.getElementById('contactEmail').value = auth.user.email;
+        }
+        
+        // Configurar evento del formulario
+        const form = document.getElementById('providerRegistrationForm');
+        if (form) {
+            console.log('✅ Formulario encontrado, configurando evento...');
+            form.addEventListener('submit', handleSubmit);
+        } else {
+            console.error('❌ Formulario NO encontrado');
+        }
+        
+        // Agregar un servicio extra inicial
+        addService();
+        
+        console.log('✅ Inicialización completada');
+    });
+    
+    // 8. EVENTOS EN TIEMPO REAL
+    document.getElementById('businessName').addEventListener('input', updatePreview);
+</script>
+</body>
+</html>

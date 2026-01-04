@@ -1,0 +1,2506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace Buscas, Privados - La Tahona</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary-color: #7209b7;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --gray-color: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        .highlight {
+            color: var(--primary-color);
+        }
+        
+        .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .navbar-brand i {
+            color: var(--primary-color);
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,197.3C1248,203,1344,149,1392,122.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        .section-title.text-center::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .card-service {
+            border: none;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            box-shadow: var(--shadow);
+        }
+        
+        .card-service:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card-service .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-provider {
+            border: none;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .card-provider:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .card-provider .provider-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+        
+        .rating-stars {
+            color: #ffc107;
+        }
+        
+        .badge-service {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+        }
+        
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+        
+        .step-icon::after {
+            content: attr(data-step);
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 30px;
+            height: 30px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer a:hover {
+            color: white;
+        }
+        
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icons a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .search-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            max-width: 400px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+        }
+        
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .provider-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, #f39c12, #e74c3c);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: bold;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.3rem 0;
+        }
+        
+        .feature-list li i {
+            color: var(--success-color);
+            margin-right: 10px;
+        }
+        
+        .price-tag {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            
+            .notification {
+                min-width: 250px;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-home me-2"></i>
+                Buscas<span class="text-primary">,Encontrás</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#providers">Proveedores</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#neighborhoods">Barrios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#how-it-works">Cómo funciona</a>
+                    </li>
+                </ul>
+                
+                <!-- User Actions -->
+                <div class="d-flex align-items-center">
+                    <!-- Logged Out Actions -->
+                    <div id="loggedOutActions">
+                        <button class="btn btn-outline-light me-2" onclick="showLoginModal()">
+                            <i class="fas fa-sign-in-alt me-1"></i> Iniciar Sesión
+                        </button>
+                        <button class="btn btn-primary" onclick="showRegisterModal()">
+                            <i class="fas fa-store me-1"></i> Ser Proveedor
+                        </button>
+                    </div>
+                    
+                    <!-- Logged In Actions -->
+                    <div id="loggedInActions" class="d-none">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-light dropdown-toggle d-flex align-items-center" type="button" 
+                                    data-bs-toggle="dropdown">
+                                <div class="user-avatar me-2" id="userAvatar"></div>
+                                <span id="userNameDisplay">Cuenta</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="showAccountModal()">
+                                    <i class="fas fa-user-circle me-2"></i>Mi Perfil
+                                </a></li>
+                                <li><a class="dropdown-item" href="#" onclick="window.location.href='reservas.html'">
+                                    <i class="fas fa-calendar-check me-2"></i>Mis Reservas
+                                </a></li>
+                                <li><a class="dropdown-item" href="#" onclick="showProviderRegistration()">
+                                    <i class="fas fa-store me-2"></i>Ser Proveedor
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item" href="#" onclick="showProviderDashboard()" id="providerDashboardLink" style="display: none;">
+                                    <i class="fas fa-chart-line me-2"></i>Panel Proveedor
+                                </a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="logout()">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Cerrar Sesión
+                                </a></li>
+                            </ul>
+                        </div>
+                        <button class="btn btn-primary ms-2" onclick="window.location.href='reservas.html'">
+                            <i class="fas fa-calendar-plus me-1"></i> Nueva Reserva
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h1 class="display-4 fw-bold mb-4">Servicios <span class="text-warning">Premium</span> para tu Barrio Privado</h1>
+                    <p class="lead mb-5 opacity-90">Conectamos residentes de barrios con los mejores proveedores de servicios verificados. Comenzando por <strong>La Tahona</strong>.</p>
+                    
+                    <div class="search-box mb-5">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text bg-white border-0">
+                                        <i class="fas fa-search text-muted"></i>
+                                    </span>
+                                    <input type="text" id="searchInput" class="form-control border-0" 
+                                           placeholder="¿Qué servicio necesitas?">
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="input-group input-group-lg">
+                                    <span class="input-group-text bg-white border-0">
+                                        <i class="fas fa-map-marker-alt text-muted"></i>
+                                    </span>
+                                    <select id="neighborhoodSelect" class="form-select border-0">
+                                        <option value="">Todos los barrios</option>
+                                        <option value="La Tahona" selected>La Tahona</option>
+                                        <option value="Pocitos">Pocitos</option>
+                                        <option value="Malvín">Malvín</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-light btn-lg w-100" onclick="searchServices()">
+                                    <i class="fas fa-search me-1"></i> Buscar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row text-center">
+                        <div class="col-6 col-md-3 mb-4">
+                            <div class="display-6 fw-bold text-warning">4.8<span class="fs-4">/5</span></div>
+                            <p class="mb-0 opacity-90">Rating promedio</p>
+                        </div>
+                        <div class="col-6 col-md-3 mb-4">
+                            <div class="display-6 fw-bold text-warning">15+</div>
+                            <p class="mb-0 opacity-90">Servicios</p>
+                        </div>
+                        <div class="col-6 col-md-3 mb-4">
+                            <div class="display-6 fw-bold text-warning">4</div>
+                            <p class="mb-0 opacity-90">Proveedores</p>
+                        </div>
+                        <div class="col-6 col-md-3 mb-4">
+                            <div class="display-6 fw-bold text-warning">100%</div>
+                            <p class="mb-0 opacity-90">Satisfacción</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title">Servicios <span class="highlight">Disponibles</span></h2>
+                    <p class="text-muted">Todo lo que necesitas para tu hogar, de la más alta calidad</p>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="servicesGrid">
+                <!-- Services will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Providers -->
+    <section id="providers" class="py-5">
+        <div class="container">
+            <div class="row mb-4 align-items-center">
+                <div class="col-md-8">
+                    <h2 class="section-title">Proveedores <span class="highlight">Destacados</span></h2>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="#" class="btn btn-outline-primary" onclick="loadAllProviders()">
+                        Ver todos <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="providersGrid">
+                <!-- Providers will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works" class="py-5 bg-light">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title text-center">Cómo <span class="highlight">Funciona</span></h2>
+                    <p class="text-muted">Simple, rápido y seguro</p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4">
+                        <div class="step-icon mb-4" data-step="1">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4 class="mb-3">Encuentra</h4>
+                        <p class="text-muted">Busca el servicio que necesitas y filtra por barrio y categoría</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4">
+                        <div class="step-icon mb-4" data-step="2">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h4 class="mb-3">Compara</h4>
+                        <p class="text-muted">Revisa perfiles verificados, calificaciones y precios</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4">
+                        <div class="step-icon mb-4" data-step="3">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <h4 class="mb-3">Reserva</h4>
+                        <p class="text-muted">Agenda el servicio para la fecha y hora que prefieras</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="text-center p-4">
+                        <div class="step-icon mb-4" data-step="4">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h4 class="mb-3">Califica</h4>
+                        <p class="text-muted">Evalúa el servicio para ayudar a otros residentes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Neighborhoods -->
+    <section id="neighborhoods" class="py-5">
+        <div class="container">
+            <div class="row mb-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="section-title text-center">Barrios <span class="highlight">Disponibles</span></h2>
+                </div>
+            </div>
+            
+            <div class="row g-4" id="neighborhoodsGrid">
+                <!-- Neighborhoods will be loaded here -->
+            </div>
+            
+            <div class="alert alert-info mt-5 text-center">
+                <i class="fas fa-map-marker-alt me-2"></i>
+                <strong>Actualmente operando en La Tahona</strong>. Próximamente en <strong>Pocitos</strong> y <strong>Malvín</strong>.
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h4 class="mb-4">
+                        <i class="fas fa-home me-2"></i>
+                        Buscas<span class="text-primary">,Encontrás</span>
+                    </h4>
+                    <p class="mb-4 opacity-75">Servicios premium exclusivos para residentes de barrios privados.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Servicios</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#services">Jardinería</a></li>
+                        <li class="mb-2"><a href="#services">Limpieza</a></li>
+                        <li class="mb-2"><a href="#services">Chef a domicilio</a></li>
+                        <li class="mb-2"><a href="#services">Lavado de autos</a></li>
+                        <li class="mb-2"><a href="#services">Carpintería</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5 class="mb-4">Para Proveedores</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#" onclick="showProviderRegistration()">Registrarse</a></li>
+                        <li class="mb-2"><a href="#how-it-works">Cómo funciona</a></li>
+                        <li class="mb-2"><a href="#">Tarifas</a></li>
+                        <li class="mb-2"><a href="#">Centro de ayuda</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="mb-4">Contacto</h5>
+                    <ul class="list-unstyled opacity-75">
+                        <li class="mb-3">
+                            <i class="fas fa-envelope me-2"></i>
+                            info@buscasencontras.com
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone me-2"></i>
+                            +598 99 123 456
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            La Tahona, Montevideo
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="my-5 opacity-25">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0 opacity-75">&copy; 2024 Marketplace Barrios Privados. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-decoration-none opacity-75 me-3">Términos y condiciones</a>
+                    <a href="#" class="text-decoration-none opacity-75 me-3">Política de privacidad</a>
+                    <a href="#" class="text-decoration-none opacity-75">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- MODALES CON BOOTSTRAP -->
+    <!-- ============================================ -->
+
+    <!-- Modal de Login -->
+    <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Iniciar Sesión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-sign-in-alt fa-3x text-primary"></i>
+                        </div>
+                        <h4>Bienvenido de nuevo</h4>
+                        <p class="text-muted">Accede a tu cuenta para reservar servicios</p>
+                    </div>
+                    
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">
+                                <i class="fas fa-envelope me-1"></i> Email
+                            </label>
+                            <input type="email" class="form-control" id="loginEmail" 
+                                   placeholder="tu@email.com" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">
+                                <i class="fas fa-lock me-1"></i> Contraseña
+                            </label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="loginPassword" 
+                                       placeholder="••••••••" required>
+                                <button class="btn btn-outline-secondary" type="button" 
+                                        onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="text-end mt-2">
+                                <a href="#" class="text-decoration-none small" 
+                                   onclick="showForgotPasswordModal()">
+                                    ¿Olvidaste tu contraseña?
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Recordarme</label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-sign-in-alt me-1"></i> Iniciar Sesión
+                        </button>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">
+                                ¿No tenés cuenta? 
+                                <a href="#" class="text-decoration-none" onclick="showRegisterModal()">
+                                    Registrate aquí
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro -->
+    <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Crear Cuenta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-user-plus fa-3x text-primary"></i>
+                        </div>
+                        <h4>Únete a nuestra comunidad</h4>
+                        <p class="text-muted">Registrate para acceder a servicios exclusivos</p>
+                    </div>
+                    
+                    <form id="registerForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="registerName" class="form-label">
+                                    <i class="fas fa-user me-1"></i> Nombre completo
+                                </label>
+                                <input type="text" class="form-control" id="registerName" 
+                                       placeholder="Juan Pérez" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="registerEmail" class="form-label">
+                                    <i class="fas fa-envelope me-1"></i> Email
+                                </label>
+                                <input type="email" class="form-control" id="registerEmail" 
+                                       placeholder="tu@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="registerPhone" class="form-label">
+                                    <i class="fas fa-phone me-1"></i> Teléfono
+                                </label>
+                                <input type="tel" class="form-control" id="registerPhone" 
+                                       placeholder="099 123 456" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="registerNeighborhood" class="form-label">
+                                    <i class="fas fa-map-marker-alt me-1"></i> Barrio
+                                </label>
+                                <select class="form-select" id="registerNeighborhood" required>
+                                    <option value="">Seleccioná tu barrio</option>
+                                    <option value="La Tahona">La Tahona</option>
+                                    <option value="Pocitos">Pocitos</option>
+                                    <option value="Malvín">Malvín</option>
+                                    <option value="Otro">Otro</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="registerPassword" class="form-label">
+                                    <i class="fas fa-lock me-1"></i> Contraseña
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="registerPassword" 
+                                           placeholder="••••••••" minlength="6" required>
+                                    <button class="btn btn-outline-secondary" type="button" 
+                                            onclick="togglePassword('registerPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text">Mínimo 6 caracteres</div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="registerConfirmPassword" class="form-label">
+                                    <i class="fas fa-lock me-1"></i> Confirmar Contraseña
+                                </label>
+                                <div class="input-group">
+                                    <input type="password" class="form-control" id="registerConfirmPassword" 
+                                           placeholder="••••••••" required>
+                                    <button class="btn btn-outline-secondary" type="button" 
+                                            onclick="togglePassword('registerConfirmPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-8 mb-3">
+                                <label for="registerAddress" class="form-label">
+                                    <i class="fas fa-home me-1"></i> Dirección
+                                </label>
+                                <input type="text" class="form-control" id="registerAddress" 
+                                       placeholder="Calle Principal 123" required>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="registerUnit" class="form-label">
+                                    <i class="fas fa-building me-1"></i> Unidad
+                                </label>
+                                <input type="text" class="form-control" id="registerUnit" 
+                                       placeholder="Casa 8" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="registerTerms" required>
+                                <label class="form-check-label" for="registerTerms">
+                                    Acepto los <a href="#" class="text-decoration-none" onclick="showTerms()">Términos y Condiciones</a>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-user-plus me-1"></i> Crear Cuenta
+                        </button>
+                        
+                        <div class="text-center">
+                            <p class="mb-0">
+                                ¿Ya tenés cuenta? 
+                                <a href="#" class="text-decoration-none" onclick="showLoginModal()">
+                                    Iniciá sesión aquí
+                                </a>
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Recuperación de Contraseña -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Recuperar Contraseña</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-key fa-3x text-primary"></i>
+                        </div>
+                        <h4>¿Olvidaste tu contraseña?</h4>
+                        <p class="text-muted">Te enviaremos un enlace para restablecer tu contraseña</p>
+                    </div>
+                    
+                    <form id="forgotPasswordForm">
+                        <div class="mb-3">
+                            <label for="forgotEmail" class="form-label">
+                                <i class="fas fa-envelope me-1"></i> Email
+                            </label>
+                            <input type="email" class="form-control" id="forgotEmail" 
+                                   placeholder="tu@email.com" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            <i class="fas fa-paper-plane me-1"></i> Enviar Enlace
+                        </button>
+                        
+                        <div class="text-center">
+                            <a href="#" class="text-decoration-none" onclick="showLoginModal()">
+                                <i class="fas fa-arrow-left me-1"></i> Volver al login
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Cuenta -->
+    <div class="modal fade" id="accountModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Mi Cuenta</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="user-avatar mx-auto mb-3" style="width: 80px; height: 80px; font-size: 1.8rem;" 
+                             id="accountAvatar">
+                        </div>
+                        <h4 id="accountNameDisplay"></h4>
+                        <p class="text-muted mb-1" id="accountEmailDisplay"></p>
+                        <span class="badge bg-primary" id="accountRoleDisplay"></span>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted">Barrio</small>
+                                        <p class="mb-0" id="accountNeighborhoodDisplay"></p>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <small class="text-muted">Teléfono</small>
+                                        <p class="mb-0" id="accountPhoneDisplay"></p>
+                                    </div>
+                                    <div class="col-12">
+                                        <small class="text-muted">Dirección</small>
+                                        <p class="mb-0" id="accountAddressDisplay"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="window.location.href='mis-reservas.html'">
+                            <i class="fas fa-calendar-check me-2"></i> Mis Reservas
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="window.location.href='reservas.html'">
+                            <i class="fas fa-calendar-plus me-2"></i> Nueva Reserva
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="showProviderRegistration()" id="becomeProviderBtn">
+                            <i class="fas fa-store me-2"></i> Ser Proveedor
+                        </button>
+                        <button class="btn btn-outline-success" onclick="showProviderDashboard()" 
+                                id="providerDashboardBtn" style="display: none;">
+                            <i class="fas fa-chart-line me-2"></i> Panel Proveedor
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4 pt-4 border-top">
+                        <button class="btn btn-danger w-100" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i> Cerrar Sesión
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Reserva -->
+    <div class="modal fade" id="bookingModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">
+                        <i class="fas fa-calendar-plus me-2"></i> Reservar Servicio
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info mb-4">
+                        <h6 class="mb-0" id="bookingServiceName"></h6>
+                        <small>Completa los detalles de tu reserva</small>
+                    </div>
+                    
+                    <form id="bookingForm">
+                        <input type="hidden" id="bookingProviderId">
+                        <input type="hidden" id="bookingServiceId">
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="bookingDate" class="form-label">
+                                    <i class="fas fa-calendar-day me-1"></i> Fecha
+                                </label>
+                                <input type="date" class="form-control" id="bookingDate" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="bookingTime" class="form-label">
+                                    <i class="fas fa-clock me-1"></i> Hora
+                                </label>
+                                <input type="time" class="form-control" id="bookingTime" 
+                                       min="08:00" max="20:00" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="bookingDuration" class="form-label">
+                                    <i class="fas fa-hourglass-half me-1"></i> Duración
+                                </label>
+                                <select class="form-select" id="bookingDuration" required>
+                                    <option value="1">1 hora</option>
+                                    <option value="2">2 horas</option>
+                                    <option value="3">3 horas</option>
+                                    <option value="4">4 horas</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="bookingPersons" class="form-label">
+                                    <i class="fas fa-users me-1"></i> Personas
+                                </label>
+                                <input type="number" class="form-control" id="bookingPersons" 
+                                       min="1" max="10" value="1">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="bookingAddress" class="form-label">
+                                <i class="fas fa-map-marker-alt me-1"></i> Dirección exacta
+                            </label>
+                            <input type="text" class="form-control" id="bookingAddress" 
+                                   placeholder="Ej: Casa 25, Calle Los Pinos" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="bookingNotes" class="form-label">
+                                <i class="fas fa-sticky-note me-1"></i> Notas adicionales
+                            </label>
+                            <textarea class="form-control" id="bookingNotes" rows="3" 
+                                      placeholder="Especificaciones especiales, acceso, mascotas, etc."></textarea>
+                        </div>
+                        
+                        <div class="card mb-4">
+                            <div class="card-header">
+                                <i class="fas fa-receipt me-2"></i> Resumen del Costo
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <small class="text-muted">Precio por hora</small>
+                                        <p class="mb-0 fw-bold" id="pricePerHour">$0</p>
+                                    </div>
+                                    <div class="col-6">
+                                        <small class="text-muted">Duración</small>
+                                        <p class="mb-0" id="durationDisplay">1 hora</p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">Total estimado:</h5>
+                                    <h4 class="mb-0 text-primary" id="totalPrice">$0</h4>
+                                </div>
+                                <small class="text-muted">* El pago se coordina directamente con el proveedor</small>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-secondary w-50" data-bs-dismiss="modal">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn btn-primary w-50">
+                                <i class="fas fa-check me-1"></i> Confirmar Reserva
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Registro de Proveedor -->
+    <div class="modal fade" id="providerRegistrationModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Registro de Proveedor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <i class="fas fa-store fa-3x text-primary"></i>
+                        </div>
+                        <h4>Ofrece tus servicios</h4>
+                        <p class="text-muted">Registrate como proveedor y llega a más clientes</p>
+                    </div>
+                    
+                    <div class="alert alert-success">
+                        <p class="mb-0">Para completar tu registro como proveedor, necesitamos más información sobre tu negocio.</p>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-primary btn-lg" onclick="window.location.href='provider-registration.html'">
+                            <i class="fas fa-arrow-right me-2"></i> Completar Registro
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificación -->
+    <div id="notification" class="notification">
+        <div class="alert alert-dismissible fade show mb-0" role="alert">
+            <i class="notification-icon me-2"></i>
+            <span class="notification-message"></span>
+            <button type="button" class="btn-close" onclick="hideNotification()"></button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay d-none">
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Cargando...</span>
+            </div>
+            <p class="text-white mt-3" id="loadingText">Cargando...</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ============================================
+        // CONFIGURACIÓN
+        // ============================================
+        const API_BASE_URL = 'http://localhost:5000/api';
+        const DEMO_MODE = true;
+        let currentUser = null;
+        let demoData = {
+            services: [
+                {
+                    id: 1,
+                    name: 'Jardinería Premium',
+                    category: 'Jardinería',
+                    price: 3500,
+                    hourly: true,
+                    description: 'Mantenimiento y diseño completo de jardines con plantas nativas y sistema de riego automático.',
+                    icon: '🌿',
+                    providerId: 1,
+                    features: ['Diseño de jardines', 'Poda de árboles', 'Sistema de riego', 'Mantenimiento mensual'],
+                    avgRating: 4.8,
+                    reviewsCount: 24
+                },
+                {
+                    id: 2,
+                    name: 'Limpieza Profunda Residencial',
+                    category: 'Limpieza',
+                    price: 2800,
+                    hourly: true,
+                    description: 'Limpieza a fondo de toda la vivienda con productos ecológicos y atención al detalle.',
+                    icon: '🧹',
+                    providerId: 2,
+                    features: ['Productos ecológicos', 'Limpieza de ventanas', 'Organización', 'Alfombras'],
+                    avgRating: 4.7,
+                    reviewsCount: 18
+                },
+                {
+                    id: 3,
+                    name: 'Chef a Domicilio Gourmet',
+                    category: 'Gastronomía',
+                    price: 4500,
+                    perPerson: true,
+                    description: 'Cena gourmet para 4 personas con menú personalizado y servicio de chef profesional.',
+                    icon: '👨‍🍳',
+                    providerId: 3,
+                    features: ['Menú personalizado', 'Compra de ingredientes', 'Preparación', 'Limpieza'],
+                    avgRating: 4.9,
+                    reviewsCount: 32
+                },
+                {
+                    id: 4,
+                    name: 'Lavado de Autos Premium',
+                    category: 'Automotriz',
+                    price: 1200,
+                    description: 'Lavado completo interior y exterior con productos premium y atención al detalle.',
+                    icon: '🚗',
+                    providerId: 4,
+                    features: ['Lavado exterior', 'Aspirado completo', 'Tapizados', 'Encerado'],
+                    avgRating: 4.6,
+                    reviewsCount: 15
+                },
+                {
+                    id: 5,
+                    name: 'Carpintería Personalizada',
+                    category: 'Reparaciones',
+                    price: 3000,
+                    hourly: true,
+                    description: 'Trabajos de carpintería a medida y reparaciones para tu hogar.',
+                    icon: '🪑',
+                    providerId: 1,
+                    features: ['Muebles a medida', 'Reparaciones', 'Instalaciones', 'Presupuesto sin cargo'],
+                    avgRating: 4.5,
+                    reviewsCount: 12
+                },
+                {
+                    id: 6,
+                    name: 'Niñera Profesional',
+                    category: 'Cuidado',
+                    price: 2500,
+                    hourly: true,
+                    description: 'Cuidado de niños por profesionales certificados con experiencia.',
+                    icon: '👶',
+                    providerId: 5,
+                    features: ['Certificadas', 'Primeros auxilios', 'Actividades educativas', 'Horario flexible'],
+                    avgRating: 4.8,
+                    reviewsCount: 28
+                }
+            ],
+            providers: [
+                {
+                    id: 1,
+                    businessName: 'Jardinería Elegante',
+                    description: 'Especialistas en jardines de barrios privados con 10 años de experiencia.',
+                    rating: 4.8,
+                    categories: ['Jardinería', 'Mantenimiento'],
+                    neighborhoodsCovered: ['La Tahona', 'Pocitos'],
+                    verified: true,
+                    memberSince: '2022-03-15',
+                    servicesCount: 3,
+                    contact: { phone: '099 123 456', email: 'jardineria@demo.com' }
+                },
+                {
+                    id: 2,
+                    businessName: 'Clean Home Pro',
+                    description: 'Limpieza profesional para hogares de alta gama.',
+                    rating: 4.7,
+                    categories: ['Limpieza'],
+                    neighborhoodsCovered: ['La Tahona'],
+                    verified: true,
+                    memberSince: '2023-01-20',
+                    servicesCount: 2,
+                    contact: { phone: '099 234 567', email: 'cleanhome@demo.com' }
+                },
+                {
+                    id: 3,
+                    businessName: 'Chef Gourmet a Domicilio',
+                    description: 'Servicio de chef profesional para eventos especiales.',
+                    rating: 4.9,
+                    categories: ['Gastronomía'],
+                    neighborhoodsCovered: ['La Tahona', 'Malvín'],
+                    verified: true,
+                    memberSince: '2021-11-05',
+                    servicesCount: 1,
+                    contact: { phone: '099 345 678', email: 'chef@demo.com' }
+                }
+            ]
+        };
+
+        // ============================================
+        // INICIALIZACIÓN
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Marketplace iniciado');
+            
+            // Verificar autenticación
+            checkAuthStatus();
+            
+            // Cargar servicios
+            loadServices();
+            
+            // Cargar proveedores
+            loadProviders();
+            
+            // Cargar barrios
+            loadNeighborhoods();
+            
+            // Configurar formularios
+            setupAuthForms();
+            
+            // Configurar formulario de reserva
+            setupBookingForm();
+            
+            console.log('✅ Marketplace listo');
+        });
+
+        // ============================================
+        // FUNCIONES DE AUTENTICACIÓN
+        // ============================================
+        function checkAuthStatus() {
+            const token = localStorage.getItem('marketplace_token');
+            const userStr = localStorage.getItem('marketplace_user');
+            
+            if (token && userStr) {
+                try {
+                    currentUser = JSON.parse(userStr);
+                    updateUIForLoggedInUser();
+                    
+                    // Mostrar bienvenida solo si es un nuevo login
+                    const lastWelcome = localStorage.getItem('last_welcome');
+                    if (!lastWelcome || Date.now() - lastWelcome > 3600000) { // 1 hora
+                        showNotification('success', `¡Bienvenido de nuevo, ${currentUser.name.split(' ')[0]}!`);
+                        localStorage.setItem('last_welcome', Date.now());
+                    }
+                } catch (e) {
+                    console.error('Error parseando usuario:', e);
+                    logout();
+                }
+            } else {
+                updateUIForLoggedOutUser();
+            }
+        }
+
+        function updateUIForLoggedInUser() {
+            document.getElementById('loggedOutActions').classList.add('d-none');
+            document.getElementById('loggedInActions').classList.remove('d-none');
+            
+            // Actualizar avatar y nombre
+            const userName = currentUser.name.split(' ')[0];
+            const displayName = userName.length > 12 ? `${userName.substring(0, 10)}...` : userName;
+            document.getElementById('userNameDisplay').textContent = displayName;
+            
+            // Generar avatar con iniciales
+            const initials = currentUser.name
+                .split(' ')
+                .map(name => name[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+            document.getElementById('userAvatar').textContent = initials;
+            
+            // Mostrar/ocultar enlace de panel de proveedor
+            const providerLink = document.getElementById('providerDashboardLink');
+            if (currentUser.role === 'provider') {
+                providerLink.style.display = 'block';
+            }
+        }
+
+        function updateUIForLoggedOutUser() {
+            document.getElementById('loggedOutActions').classList.remove('d-none');
+            document.getElementById('loggedInActions').classList.add('d-none');
+        }
+
+        // ============================================
+        // FUNCIONES DE MODALES
+        // ============================================
+        function showLoginModal() {
+            const modal = new bootstrap.Modal(document.getElementById('loginModal'));
+            modal.show();
+        }
+
+        function showRegisterModal() {
+            const modal = new bootstrap.Modal(document.getElementById('registerModal'));
+            modal.show();
+        }
+
+        function showForgotPasswordModal() {
+            const loginModal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+            if (loginModal) loginModal.hide();
+            
+            const modal = new bootstrap.Modal(document.getElementById('forgotPasswordModal'));
+            modal.show();
+        }
+
+        function showAccountModal() {
+            if (!currentUser) {
+                showLoginModal();
+                return;
+            }
+            
+            // Actualizar información del usuario
+            document.getElementById('accountNameDisplay').textContent = currentUser.name;
+            document.getElementById('accountEmailDisplay').textContent = currentUser.email;
+            document.getElementById('accountNeighborhoodDisplay').textContent = currentUser.neighborhood || 'No especificado';
+            document.getElementById('accountPhoneDisplay').textContent = currentUser.phone || 'No especificado';
+            document.getElementById('accountAddressDisplay').textContent = 
+                `${currentUser.address || ''} ${currentUser.unitNumber ? `- ${currentUser.unitNumber}` : ''}`.trim() || 'No especificada';
+            
+            // Rol del usuario
+            const roleBadge = document.getElementById('accountRoleDisplay');
+            if (currentUser.role === 'provider') {
+                roleBadge.textContent = 'Proveedor';
+                roleBadge.className = 'badge bg-success';
+                document.getElementById('becomeProviderBtn').style.display = 'none';
+                document.getElementById('providerDashboardBtn').style.display = 'block';
+            } else {
+                roleBadge.textContent = 'Usuario';
+                roleBadge.className = 'badge bg-primary';
+                document.getElementById('becomeProviderBtn').style.display = 'block';
+                document.getElementById('providerDashboardBtn').style.display = 'none';
+            }
+            
+            // Avatar
+            const initials = currentUser.name
+                .split(' ')
+                .map(name => name[0])
+                .join('')
+                .toUpperCase()
+                .substring(0, 2);
+            document.getElementById('accountAvatar').textContent = initials;
+            
+            const modal = new bootstrap.Modal(document.getElementById('accountModal'));
+            modal.show();
+        }
+
+        function showBookingModal(serviceId, providerId) {
+            if (!currentUser) {
+                showLoginModal();
+                showNotification('info', 'Inicia sesión para reservar servicios');
+                return;
+            }
+            
+            // Encontrar el servicio
+            const service = demoData.services.find(s => s.id === serviceId);
+            if (!service) {
+                showNotification('error', 'Servicio no encontrado');
+                return;
+            }
+            
+            // Configurar información en el modal
+            document.getElementById('bookingServiceName').textContent = service.name;
+            document.getElementById('bookingServiceId').value = service.id;
+            document.getElementById('bookingProviderId').value = providerId;
+            document.getElementById('pricePerHour').textContent = `$${service.price}`;
+            
+            // Actualizar precio total
+            updateBookingPrice(service.price, 1);
+            
+            // Configurar fecha mínima (mañana)
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const minDate = tomorrow.toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = minDate;
+            
+            const modal = new bootstrap.Modal(document.getElementById('bookingModal'));
+            modal.show();
+        }
+
+        function showProviderRegistration() {
+            if (!currentUser) {
+                showNotification('info', 'Debes iniciar sesión para registrarte como proveedor');
+                showLoginModal();
+                return;
+            }
+            
+            // Si ya es proveedor, mostrar dashboard
+            if (currentUser.role === 'provider') {
+                showProviderDashboard();
+                return;
+            }
+            
+            const accountModal = bootstrap.Modal.getInstance(document.getElementById('accountModal'));
+            if (accountModal) accountModal.hide();
+            
+            const modal = new bootstrap.Modal(document.getElementById('providerRegistrationModal'));
+            modal.show();
+        }
+
+        function showProviderDashboard() {
+            showNotification('info', 'Redirigiendo al panel de proveedor...');
+            setTimeout(() => {
+                window.location.href = 'provider-dashboard.html';
+            }, 1000);
+        }
+
+        // ============================================
+        // CONFIGURACIÓN DE FORMULARIOS
+        // ============================================
+        function setupAuthForms() {
+            // Formulario de login
+            document.getElementById('loginForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('loginEmail').value.trim();
+                const password = document.getElementById('loginPassword').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                if (!validateEmail(email)) {
+                    showNotification('error', 'Por favor ingresa un email válido');
+                    return;
+                }
+                
+                if (password.length < 6) {
+                    showNotification('error', 'La contraseña debe tener al menos 6 caracteres');
+                    return;
+                }
+                
+                showLoading('Iniciando sesión...');
+                
+                try {
+                    let response;
+                    
+                    if (DEMO_MODE) {
+                        // Simulación de API
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                        
+                        if (email === 'demo@lataona.com' && password === 'demo123') {
+                            response = {
+                                success: true,
+                                token: 'demo_token_' + Date.now(),
+                                user: {
+                                    id: 'demo_user',
+                                    name: 'Usuario Demo',
+                                    email: 'demo@lataona.com',
+                                    phone: '099123456',
+                                    neighborhood: 'La Tahona',
+                                    address: 'Calle Principal 123',
+                                    unitNumber: 'Casa 8',
+                                    role: 'user'
+                                }
+                            };
+                        } else if (email === 'proveedor@demo.com' && password === 'demo123') {
+                            response = {
+                                success: true,
+                                token: 'demo_token_' + Date.now(),
+                                user: {
+                                    id: 'demo_provider',
+                                    name: 'Proveedor Demo',
+                                    email: 'proveedor@demo.com',
+                                    phone: '099987654',
+                                    neighborhood: 'La Tahona',
+                                    address: 'Avenida Central 456',
+                                    unitNumber: 'Local 12',
+                                    role: 'provider'
+                                }
+                            };
+                        } else {
+                            response = { success: false, error: 'Credenciales incorrectas' };
+                        }
+                    } else {
+                        // Llamada real a la API
+                        response = await fetch(`${API_BASE_URL}/auth/login`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email, password })
+                        }).then(res => res.json());
+                    }
+                    
+                    if (response.success) {
+                        // Guardar en localStorage
+                        localStorage.setItem('marketplace_token', response.token);
+                        localStorage.setItem('marketplace_user', JSON.stringify(response.user));
+                        
+                        if (rememberMe) {
+                            localStorage.setItem('remember_me', 'true');
+                        }
+                        
+                        currentUser = response.user;
+                        updateUIForLoggedInUser();
+                        
+                        // Cerrar modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                        if (modal) modal.hide();
+                        
+                        showNotification('success', '¡Inicio de sesión exitoso!');
+                    } else {
+                        showNotification('error', response.error || 'Credenciales incorrectas');
+                    }
+                } catch (error) {
+                    console.error('Error en login:', error);
+                    showNotification('error', 'Error de conexión. Usando modo demo...');
+                    
+                    // Fallback a modo demo
+                    if (email && password) {
+                        const demoUser = {
+                            id: 'user_' + Date.now(),
+                            name: email.split('@')[0],
+                            email: email,
+                            phone: '099123456',
+                            neighborhood: 'La Tahona',
+                            role: 'user'
+                        };
+                        
+                        localStorage.setItem('marketplace_token', 'demo_token_' + Date.now());
+                        localStorage.setItem('marketplace_user', JSON.stringify(demoUser));
+                        
+                        currentUser = demoUser;
+                        updateUIForLoggedInUser();
+                        
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('loginModal'));
+                        if (modal) modal.hide();
+                        
+                        showNotification('success', '¡Inicio de sesión exitoso! (Modo demo)');
+                    }
+                } finally {
+                    hideLoading();
+                }
+            });
+            
+            // Formulario de registro
+            document.getElementById('registerForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const formData = {
+                    name: document.getElementById('registerName').value.trim(),
+                    email: document.getElementById('registerEmail').value.trim(),
+                    password: document.getElementById('registerPassword').value,
+                    confirmPassword: document.getElementById('registerConfirmPassword').value,
+                    phone: document.getElementById('registerPhone').value.trim(),
+                    neighborhood: document.getElementById('registerNeighborhood').value,
+                    address: document.getElementById('registerAddress').value.trim(),
+                    unitNumber: document.getElementById('registerUnit').value.trim()
+                };
+                
+                // Validaciones
+                if (!validateEmail(formData.email)) {
+                    showNotification('error', 'Por favor ingresa un email válido');
+                    return;
+                }
+                
+                if (formData.password.length < 6) {
+                    showNotification('error', 'La contraseña debe tener al menos 6 caracteres');
+                    return;
+                }
+                
+                if (formData.password !== formData.confirmPassword) {
+                    showNotification('error', 'Las contraseñas no coinciden');
+                    return;
+                }
+                
+                if (!formData.name || !formData.phone || !formData.neighborhood || !formData.address) {
+                    showNotification('error', 'Por favor completa todos los campos requeridos');
+                    return;
+                }
+                
+                if (!document.getElementById('registerTerms').checked) {
+                    showNotification('error', 'Debes aceptar los términos y condiciones');
+                    return;
+                }
+                
+                showLoading('Creando tu cuenta...');
+                
+                try {
+                    let response;
+                    
+                    if (DEMO_MODE) {
+                        // Simulación de API
+                        await new Promise(resolve => setTimeout(resolve, 1500));
+                        
+                        response = {
+                            success: true,
+                            token: 'demo_token_' + Date.now(),
+                            user: {
+                                id: 'user_' + Date.now(),
+                                name: formData.name,
+                                email: formData.email,
+                                phone: formData.phone,
+                                neighborhood: formData.neighborhood,
+                                address: formData.address,
+                                unitNumber: formData.unitNumber,
+                                role: 'user'
+                            }
+                        };
+                    } else {
+                        // Llamada real a la API
+                        const { confirmPassword, ...registerData } = formData;
+                        
+                        response = await fetch(`${API_BASE_URL}/auth/register`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(registerData)
+                        }).then(res => res.json());
+                    }
+                    
+                    if (response.success) {
+                        // Guardar en localStorage
+                        localStorage.setItem('marketplace_token', response.token);
+                        localStorage.setItem('marketplace_user', JSON.stringify(response.user));
+                        
+                        currentUser = response.user;
+                        updateUIForLoggedInUser();
+                        
+                        // Cerrar modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+                        if (modal) modal.hide();
+                        
+                        showNotification('success', '¡Cuenta creada exitosamente!');
+                    } else {
+                        showNotification('error', response.error || 'Error en el registro');
+                    }
+                } catch (error) {
+                    console.error('Error en registro:', error);
+                    showNotification('error', 'Error de conexión. Usando modo demo...');
+                    
+                    // Fallback a modo demo
+                    const demoUser = {
+                        id: 'user_' + Date.now(),
+                        name: formData.name,
+                        email: formData.email,
+                        phone: formData.phone,
+                        neighborhood: formData.neighborhood,
+                        address: formData.address,
+                        unitNumber: formData.unitNumber,
+                        role: 'user'
+                    };
+                    
+                    localStorage.setItem('marketplace_token', 'demo_token_' + Date.now());
+                    localStorage.setItem('marketplace_user', JSON.stringify(demoUser));
+                    
+                    currentUser = demoUser;
+                    updateUIForLoggedInUser();
+                    
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('registerModal'));
+                    if (modal) modal.hide();
+                    
+                    showNotification('success', '¡Cuenta creada exitosamente! (Modo demo)');
+                } finally {
+                    hideLoading();
+                }
+            });
+            
+            // Formulario de recuperación de contraseña
+            document.getElementById('forgotPasswordForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('forgotEmail').value.trim();
+                
+                if (!validateEmail(email)) {
+                    showNotification('error', 'Por favor ingresa un email válido');
+                    return;
+                }
+                
+                showLoading('Enviando enlace de recuperación...');
+                
+                // Simulación
+                setTimeout(() => {
+                    hideLoading();
+                    
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('forgotPasswordModal'));
+                    if (modal) modal.hide();
+                    
+                    showNotification('success', `Se ha enviado un enlace de recuperación a ${email}`);
+                }, 1500);
+            });
+        }
+
+        function setupBookingForm() {
+            // Actualizar precio cuando cambia la duración
+            document.getElementById('bookingDuration').addEventListener('change', function() {
+                const servicePrice = parseInt(document.getElementById('pricePerHour').textContent.replace('$', ''));
+                const duration = parseInt(this.value);
+                updateBookingPrice(servicePrice, duration);
+            });
+            
+            // Formulario de reserva
+            document.getElementById('bookingForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const bookingData = {
+                    serviceId: document.getElementById('bookingServiceId').value,
+                    providerId: document.getElementById('bookingProviderId').value,
+                    date: document.getElementById('bookingDate').value,
+                    time: document.getElementById('bookingTime').value,
+                    duration: document.getElementById('bookingDuration').value,
+                    persons: document.getElementById('bookingPersons').value,
+                    address: document.getElementById('bookingAddress').value,
+                    notes: document.getElementById('bookingNotes').value,
+                    total: document.getElementById('totalPrice').textContent.replace('$', '')
+                };
+                
+                // Validación básica
+                if (!bookingData.date || !bookingData.time || !bookingData.address) {
+                    showNotification('error', 'Por favor completa todos los campos requeridos');
+                    return;
+                }
+                
+                showLoading('Procesando reserva...');
+                
+                // Simulación de reserva
+                setTimeout(() => {
+                    hideLoading();
+                    
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('bookingModal'));
+                    if (modal) modal.hide();
+                    
+                    showNotification('success', '¡Reserva confirmada! Recibirás un email de confirmación');
+                    
+                    // Resetear formulario
+                    document.getElementById('bookingForm').reset();
+                }, 2000);
+            });
+        }
+
+        function updateBookingPrice(price, duration) {
+            const total = price * duration;
+            document.getElementById('totalPrice').textContent = `$${total}`;
+            document.getElementById('durationDisplay').textContent = `${duration} hora${duration > 1 ? 's' : ''}`;
+        }
+
+        // ============================================
+        // FUNCIONES DE LA PÁGINA PRINCIPAL
+        // ============================================
+        function loadServices() {
+            const services = demoData.services;
+            displayServices(services);
+        }
+
+        function displayServices(services) {
+            const servicesGrid = document.getElementById('servicesGrid');
+            
+            if (!services || services.length === 0) {
+                servicesGrid.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-tools fa-4x text-muted mb-4"></i>
+                        <h3 class="text-muted">No hay servicios disponibles</h3>
+                        <p>Próximamente se cargarán más servicios.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const servicesHtml = services.map(service => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-service h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div class="service-icon">
+                                    ${service.icon || '🔧'}
+                                </div>
+                                <span class="badge bg-primary">
+                                    $${service.price}${service.hourly ? '/hora' : ''}${service.perPerson ? '/persona' : ''}
+                                </span>
+                            </div>
+                            
+                            <h5 class="card-title">${service.name}</h5>
+                            <p class="card-text text-muted">${service.description}</p>
+                            
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="rating-stars me-2">
+                                    ${generateStars(service.avgRating || 4.5)}
+                                </div>
+                                <small class="text-muted">
+                                    ${service.avgRating || 4.5} (${service.reviewsCount || 0})
+                                </small>
+                            </div>
+                            
+                            ${service.features ? `
+                                <div class="mb-3">
+                                    ${service.features.slice(0, 2).map(feature => `
+                                        <span class="badge bg-light text-dark me-1 mb-1">
+                                            <i class="fas fa-check text-success me-1"></i>${feature}
+                                        </span>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                            
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-primary btn-sm flex-grow-1" 
+                                        onclick="viewServiceDetails(${service.id})">
+                                    <i class="fas fa-eye me-1"></i> Detalles
+                                </button>
+                                <button class="btn btn-primary btn-sm flex-grow-1" 
+                                        onclick="bookService(${service.id}, ${service.providerId || 1})">
+                                    <i class="fas fa-calendar-plus me-1"></i> Reservar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            servicesGrid.innerHTML = servicesHtml;
+        }
+
+        function loadProviders() {
+            const providers = demoData.providers;
+            displayProviders(providers);
+        }
+
+        function displayProviders(providers) {
+            const providersGrid = document.getElementById('providersGrid');
+            
+            if (!providers || providers.length === 0) {
+                providersGrid.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-user-tie fa-4x text-muted mb-4"></i>
+                        <h3 class="text-muted">No hay proveedores disponibles</h3>
+                        <p>Próximamente se cargarán más proveedores.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const providersHtml = providers.map(provider => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="card card-provider h-100">
+                        <div class="card-body">
+                            ${provider.verified ? '<span class="provider-badge">✓ Verificado</span>' : ''}
+                            
+                            <div class="text-center mb-3">
+                                <div class="provider-avatar">
+                                    ${provider.businessName.charAt(0)}
+                                </div>
+                            </div>
+                            
+                            <h5 class="card-title text-center">${provider.businessName}</h5>
+                            <p class="card-text text-muted text-center">${provider.description}</p>
+                            
+                            <div class="text-center mb-3">
+                                <div class="rating-stars d-inline-block">
+                                    ${generateStars(provider.rating)}
+                                </div>
+                                <span class="text-muted ms-2">${provider.rating}</span>
+                            </div>
+                            
+                            <div class="mb-3">
+                                ${provider.categories.map(category => `
+                                    <span class="badge bg-secondary me-1 mb-1">${category}</span>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="mb-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-map-marker-alt me-1"></i>
+                                    ${provider.neighborhoodsCovered.join(', ')}
+                                </small>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button class="btn btn-outline-primary btn-sm" 
+                                        onclick="viewProviderDetails(${provider.id})">
+                                    <i class="fas fa-eye me-1"></i> Ver Perfil
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            providersGrid.innerHTML = providersHtml;
+        }
+
+        function loadNeighborhoods() {
+            const neighborhoodsGrid = document.getElementById('neighborhoodsGrid');
+            
+            const neighborhoods = [
+                {
+                    name: 'La Tahona',
+                    status: 'active',
+                    description: 'Barrio piloto - Operando actualmente con servicios premium verificados',
+                    services: '15 servicios activos',
+                    icon: '🏡',
+                    color: 'success'
+                },
+                {
+                    name: 'Pocitos',
+                    status: 'inactive',
+                    description: 'Próxima expansión - En proceso de incorporar proveedores locales',
+                    services: 'Próximamente',
+                    icon: '🏘️',
+                    color: 'warning'
+                },
+                {
+                    name: 'Malvín',
+                    status: 'inactive',
+                    description: 'En planeación - Próximamente disponible para residentes',
+                    services: 'Próximamente',
+                    icon: '🏢',
+                    color: 'info'
+                }
+            ];
+            
+            const neighborhoodsHtml = neighborhoods.map(n => `
+                <div class="col-md-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <div class="display-1 mb-3">${n.icon}</div>
+                            <h5 class="card-title">${n.name}</h5>
+                            <span class="badge bg-${n.color} mb-3">${n.status === 'active' ? 'Operativo' : 'En desarrollo'}</span>
+                            <p class="card-text text-muted">${n.description}</p>
+                            <div class="mt-3">
+                                <small class="text-muted">
+                                    <i class="fas fa-tools me-1"></i> ${n.services}
+                                </small>
+                            </div>
+                            <div class="mt-4">
+                                ${n.status === 'active' ? 
+                                    `<button class="btn btn-outline-primary" onclick="searchServicesByNeighborhood('${n.name}')">
+                                        <i class="fas fa-search me-1"></i> Ver servicios
+                                    </button>` : 
+                                    `<button class="btn btn-outline-secondary" disabled>
+                                        Próximamente
+                                    </button>`
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            neighborhoodsGrid.innerHTML = neighborhoodsHtml;
+        }
+
+        // ============================================
+        // FUNCIONES DE INTERACCIÓN
+        // ============================================
+        function searchServices() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const neighborhood = document.getElementById('neighborhoodSelect').value;
+            
+            if (!searchTerm && !neighborhood) {
+                showNotification('info', 'Ingresa un término de búsqueda o selecciona un barrio');
+                return;
+            }
+            
+            showLoading('Buscando servicios...');
+            
+            setTimeout(() => {
+                hideLoading();
+                
+                let filteredServices = demoData.services;
+                
+                if (searchTerm) {
+                    filteredServices = filteredServices.filter(service =>
+                        service.name.toLowerCase().includes(searchTerm) ||
+                        service.description.toLowerCase().includes(searchTerm) ||
+                        service.category.toLowerCase().includes(searchTerm)
+                    );
+                }
+                
+                if (neighborhood) {
+                    // En un sistema real, filtrar por barrios cubiertos por proveedores
+                    filteredServices = filteredServices.filter(service => {
+                        const provider = demoData.providers.find(p => p.id === service.providerId);
+                        return provider && provider.neighborhoodsCovered.includes(neighborhood);
+                    });
+                }
+                
+                if (filteredServices.length === 0) {
+                    showNotification('info', 'No se encontraron servicios con los filtros aplicados');
+                    displayServices(demoData.services); // Mostrar todos
+                } else {
+                    displayServices(filteredServices);
+                    showNotification('success', `Se encontraron ${filteredServices.length} servicios`);
+                }
+            }, 1000);
+        }
+
+        function searchServicesByNeighborhood(neighborhood) {
+            document.getElementById('neighborhoodSelect').value = neighborhood;
+            document.getElementById('searchInput').value = '';
+            searchServices();
+        }
+
+        function loadAllProviders() {
+            showNotification('info', 'Cargando todos los proveedores...');
+            
+            // En un sistema real, aquí se cargarían todos los proveedores
+            setTimeout(() => {
+                showNotification('success', 'Todos los proveedores cargados');
+            }, 1000);
+        }
+
+        function viewServiceDetails(serviceId) {
+            const service = demoData.services.find(s => s.id === serviceId);
+            if (!service) {
+                showNotification('error', 'Servicio no encontrado');
+                return;
+            }
+            
+            const provider = demoData.providers.find(p => p.id === service.providerId);
+            
+            const modalContent = `
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">${service.name}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="d-flex align-items-center mb-3">
+                                        <div class="service-icon me-3">
+                                            ${service.icon}
+                                        </div>
+                                        <div>
+                                            <h4 class="mb-0">${service.name}</h4>
+                                            <span class="badge bg-secondary">${service.category}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <p class="lead">${service.description}</p>
+                                    
+                                    ${service.features ? `
+                                        <h6>Incluye:</h6>
+                                        <ul class="feature-list">
+                                            ${service.features.map(feature => `
+                                                <li><i class="fas fa-check"></i>${feature}</li>
+                                            `).join('')}
+                                        </ul>
+                                    ` : ''}
+                                    
+                                    <div class="d-flex align-items-center mb-4">
+                                        <div class="rating-stars me-2">
+                                            ${generateStars(service.avgRating)}
+                                        </div>
+                                        <span class="text-muted">${service.avgRating} (${service.reviewsCount} reseñas)</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Detalles del precio</h5>
+                                            <div class="price-tag mb-3">
+                                                $${service.price}
+                                                ${service.hourly ? '<small>/hora</small>' : ''}
+                                                ${service.perPerson ? '<small>/persona</small>' : ''}
+                                            </div>
+                                            
+                                            ${provider ? `
+                                                <hr>
+                                                <h6>Proveedor:</h6>
+                                                <div class="d-flex align-items-center mb-3">
+                                                    <div class="provider-avatar me-2" style="width: 40px; height: 40px; font-size: 1rem;">
+                                                        ${provider.businessName.charAt(0)}
+                                                    </div>
+                                                    <div>
+                                                        <strong>${provider.businessName}</strong>
+                                                        <div class="rating-stars">
+                                                            ${generateStars(provider.rating)}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            ` : ''}
+                                            
+                                            ${currentUser ? `
+                                                <button class="btn btn-primary w-100 mt-3" 
+                                                        onclick="bookService(${service.id}, ${service.providerId || 1})">
+                                                    <i class="fas fa-calendar-plus me-1"></i> Reservar ahora
+                                                </button>
+                                            ` : `
+                                                <button class="btn btn-primary w-100 mt-3" onclick="showLoginModal()">
+                                                    <i class="fas fa-sign-in-alt me-1"></i> Iniciar sesión para reservar
+                                                </button>
+                                            `}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Crear modal dinámico
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.id = 'serviceDetailsModal';
+            modal.tabIndex = '-1';
+            modal.innerHTML = modalContent;
+            
+            document.body.appendChild(modal);
+            
+            const serviceModal = new bootstrap.Modal(modal);
+            serviceModal.show();
+            
+            // Eliminar modal cuando se cierre
+            modal.addEventListener('hidden.bs.modal', function() {
+                document.body.removeChild(modal);
+            });
+        }
+
+        function bookService(serviceId, providerId) {
+            showBookingModal(serviceId, providerId);
+        }
+
+        function viewProviderDetails(providerId) {
+            const provider = demoData.providers.find(p => p.id === providerId);
+            if (!provider) {
+                showNotification('error', 'Proveedor no encontrado');
+                return;
+            }
+            
+            const providerServices = demoData.services.filter(s => s.providerId === providerId);
+            
+            const modalContent = `
+                <div class="modal-dialog modal-dialog-centered modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">${provider.businessName}</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-md-4 text-center">
+                                    <div class="provider-avatar mb-3 mx-auto" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                                        ${provider.businessName.charAt(0)}
+                                    </div>
+                                    ${provider.verified ? '<span class="badge bg-success mb-2">✓ Verificado</span>' : ''}
+                                    
+                                    <div class="rating-stars mb-2">
+                                        ${generateStars(provider.rating)}
+                                    </div>
+                                    <p class="text-muted">${provider.rating} de calificación</p>
+                                </div>
+                                
+                                <div class="col-md-8">
+                                    <h4>${provider.businessName}</h4>
+                                    <p class="text-muted">${provider.description}</p>
+                                    
+                                    <div class="row mb-4">
+                                        <div class="col-6">
+                                            <small class="text-muted">Miembro desde</small>
+                                            <p class="mb-0"><strong>${provider.memberSince}</strong></p>
+                                        </div>
+                                        <div class="col-6">
+                                            <small class="text-muted">Servicios ofrecidos</small>
+                                            <p class="mb-0"><strong>${provider.servicesCount}</strong></p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h6>Barrios atendidos:</h6>
+                                        <div>
+                                            ${provider.neighborhoodsCovered.map(neighborhood => `
+                                                <span class="badge bg-primary me-1 mb-1">${neighborhood}</span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-4">
+                                        <h6>Categorías:</h6>
+                                        <div>
+                                            ${provider.categories.map(category => `
+                                                <span class="badge bg-secondary me-1 mb-1">${category}</span>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                    
+                                    ${providerServices.length > 0 ? `
+                                        <h6>Servicios ofrecidos:</h6>
+                                        <div class="row g-2">
+                                            ${providerServices.slice(0, 3).map(service => `
+                                                <div class="col-12">
+                                                    <div class="card card-service-sm">
+                                                        <div class="card-body py-2">
+                                                            <div class="d-flex justify-content-between align-items-center">
+                                                                <div>
+                                                                    <strong>${service.name}</strong>
+                                                                    <small class="text-muted d-block">$${service.price}${service.hourly ? '/hora' : ''}</small>
+                                                                </div>
+                                                                <button class="btn btn-sm btn-outline-primary" 
+                                                                        onclick="bookService(${service.id}, ${provider.id})">
+                                                                    <i class="fas fa-calendar-plus"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                            <button type="button" class="btn btn-primary" onclick="contactProvider(${provider.id})">
+                                <i class="fas fa-envelope me-1"></i> Contactar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Crear modal dinámico
+            const modal = document.createElement('div');
+            modal.className = 'modal fade';
+            modal.id = 'providerDetailsModal';
+            modal.tabIndex = '-1';
+            modal.innerHTML = modalContent;
+            
+            document.body.appendChild(modal);
+            
+            const providerModal = new bootstrap.Modal(modal);
+            providerModal.show();
+            
+            // Eliminar modal cuando se cierre
+            modal.addEventListener('hidden.bs.modal', function() {
+                document.body.removeChild(modal);
+            });
+        }
+
+        function contactProvider(providerId) {
+            showNotification('info', 'Funcionalidad de contacto en desarrollo');
+        }
+
+        // Agregar esta información en el modal de reserva
+function showBookingModal(serviceId, providerId) {
+    // ... código existente ...
+    
+    // Agregar información de cancelación
+    const cancellationInfo = `
+        <div class="alert alert-warning mt-3">
+            <h6><i class="fas fa-info-circle me-2"></i>Política de Cancelación</h6>
+            <p class="mb-0 small">
+                • Puedes cancelar hasta 24 horas antes sin costo<br>
+                • Cancelaciones con menos de 24 horas pueden tener cargo<br>
+                • Recibirás confirmación por email
+            </p>
+        </div>
+    `;
+    
+    // Insertar en el modal
+    // (Buscar el lugar adecuado en el modal para insertar esta información)
+}
+
+// Función para simular envío de email de cancelación
+function sendCancellationEmail(booking, reason) {
+    console.log('📧 Enviando email de cancelación...');
+    console.log('Para:', booking.user?.email || 'cliente@ejemplo.com');
+    console.log('Asunto: Cancelación de reserva #' + booking._id?.substring(0, 8));
+    console.log('Motivo:', reason);
+    
+    // En un sistema real, aquí se integraría con un servicio de email
+    // Como SendGrid, Mailgun, o el SMTP del servidor
+    
+    return true;
+}
+
+// Modificar cancelBooking para incluir email
+async function cancelBooking(bookingId) {
+    // ... código existente ...
+    
+    if (data.success) {
+        // Simular envío de email
+        sendCancellationEmail(data.booking, cancelReason);
+        
+        showNotification('success', '✅ Reserva cancelada exitosamente');
+        // ... resto del código ...
+    }
+}
+
+// En provider-dashboard.html, agregar una nueva sección
+function addCancellationsSection() {
+    const cancellations = currentProvider.bookings?.filter(b => b.status === 'cancelled') || [];
+    
+    if (cancellations.length > 0) {
+        const section = `
+            <section class="dashboard-section fade-in">
+                <div class="section-header">
+                    <h3><i class="fas fa-history"></i> Historial de Cancelaciones</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Servicio</th>
+                                <th>Fecha Original</th>
+                                <th>Cancelada el</th>
+                                <th>Razón</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${cancellations.map(booking => `
+                                <tr>
+                                    <td>${booking.clientName}</td>
+                                    <td>${booking.serviceName}</td>
+                                    <td>${booking.date}</td>
+                                    <td>${new Date().toLocaleDateString()}</td>
+                                    <td><span class="text-muted">No especificada</span></td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        `;
+        
+        // Insertar antes del footer
+        const main = document.querySelector('.dashboard-main');
+        const existingSection = main.querySelector('#cancellationsSection');
+        if (!existingSection) {
+            main.insertAdjacentHTML('beforeend', section);
+        }
+    }
+}
+
+// Agregar al server.js configuración de políticas
+app.get('/api/policies/cancellation', (req, res) => {
+    res.json({
+        success: true,
+        policy: {
+            freeCancellationHours: 24,
+            lateCancellationFee: 0.2, // 20% del total
+            providerCancellationNotice: "Proveedores deben notificar con 48h de anticipación",
+            refundTimeframe: "3-5 días hábiles"
+        }
+    });
+});
+
+        // ============================================
+        // UTILIDADES
+        // ============================================
+        function generateStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalfStar = rating % 1 >= 0.5;
+            const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+            
+            let stars = '';
+            
+            for (let i = 0; i < fullStars; i++) {
+                stars += '<i class="fas fa-star"></i>';
+            }
+            
+            if (hasHalfStar) {
+                stars += '<i class="fas fa-star-half-alt"></i>';
+            }
+            
+            for (let i = 0; i < emptyStars; i++) {
+                stars += '<i class="far fa-star"></i>';
+            }
+            
+            return stars;
+        }
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+
+        function togglePassword(fieldId) {
+            const field = document.getElementById(fieldId);
+            const button = field.parentElement.querySelector('button');
+            const icon = button.querySelector('i');
+            
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                field.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+
+        function showLoading(text = 'Cargando...') {
+            document.getElementById('loadingText').textContent = text;
+            document.getElementById('loadingOverlay').classList.remove('d-none');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.add('d-none');
+        }
+
+        function showNotification(type, message) {
+            const notification = document.getElementById('notification');
+            const alert = notification.querySelector('.alert');
+            const icon = notification.querySelector('.notification-icon');
+            const messageSpan = notification.querySelector('.notification-message');
+            
+            // Configurar tipo
+            alert.className = `alert alert-${type} alert-dismissible fade show mb-0`;
+            icon.className = `notification-icon fas ${
+                type === 'success' ? 'fa-check-circle' :
+                type === 'error' ? 'fa-exclamation-circle' :
+                type === 'warning' ? 'fa-exclamation-triangle' :
+                'fa-info-circle'
+            }`;
+            messageSpan.textContent = message;
+            
+            // Mostrar
+            notification.classList.add('show');
+            
+            // Ocultar automáticamente
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.remove('show');
+        }
+
+        function logout() {
+            showLoading('Cerrando sesión...');
+            
+            setTimeout(() => {
+                localStorage.removeItem('marketplace_token');
+                localStorage.removeItem('marketplace_user');
+                localStorage.removeItem('last_welcome');
+                currentUser = null;
+                
+                updateUIForLoggedOutUser();
+                hideLoading();
+                
+                // Cerrar modal de cuenta si está abierto
+                const accountModal = bootstrap.Modal.getInstance(document.getElementById('accountModal'));
+                if (accountModal) accountModal.hide();
+                
+                showNotification('info', 'Sesión cerrada exitosamente');
+            }, 1000);
+        }
+
+        function showTerms() {
+            alert('TÉRMINOS Y CONDICIONES\n\n1. REGISTRO Y CUENTA\n- Debes proporcionar información veraz\n- Eres responsable de tu cuenta\n\n2. RESERVAS Y PAGOS\n- Cancelaciones con 24h de anticipación\n- Pago según método seleccionado\n\n3. PROVEEDORES\n- Todos son verificados\n- Plataforma como intermediario\n\nPara ver los términos completos, visita nuestra página de Términos y Condiciones.');
+        }
+    </script>
+</body>
+</html>
